@@ -142,9 +142,8 @@ export default function PacedMatrix({ test, onComplete, onCancel, layoutVariant,
           </button>
           <div className={`h-4 w-px ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`}></div>
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
-            <span className={`font-mono text-xs ${isDarkMode ? "text-slate-400" : "text-slate-600"} font-semibold uppercase tracking-wider`}>
-              Workplace Situational Judgment Evaluation
+            <span className={`text-sm font-semibold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+              Situational Judgment
             </span>
           </div>
         </div>
@@ -178,12 +177,11 @@ export default function PacedMatrix({ test, onComplete, onCancel, layoutVariant,
         {/* Slack-style Left Sidebar (Workspace Directory) */}
         <aside id="sjt-sidebar" className={`hidden md:flex flex-col w-64 transition-colors duration-200 ${isDarkMode ? "bg-slate-950 border-r border-slate-800" : "bg-slate-100 border-r border-slate-200"} shrink-0`}>
           {/* Workspace info */}
-          <div className={`p-4 border-b ${isDarkMode ? "border-slate-900" : "border-slate-200"}`}>
-            <h3 className={`font-semibold text-sm tracking-tight flex items-center space-x-2 ${isDarkMode ? "text-slate-200" : "text-slate-850"}`}>
-              <Briefcase className="w-4 h-4 text-indigo-500" />
-              <span>Evaluation Sandbox</span>
+          <div className={`p-4 border-b ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}>
+            <h3 className={`font-semibold text-sm tracking-tight ${isDarkMode ? "text-slate-200" : "text-slate-900"}`}>
+              Scenarios
             </h3>
-            <span className={`text-xs font-mono ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>active-user@company.corp</span>
+            <span className={`text-xs font-mono tabular-nums ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>{test.scenarios.length} threads</span>
           </div>
 
           {/* Scenario / Channel Navigation list */}

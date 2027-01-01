@@ -184,7 +184,7 @@ export default function EQAssessment({
           <div>
             <h1 className="text-sm font-bold tracking-tight">EQ-i 2.0 Attitudes / Behave</h1>
             <p className={`text-[10px] font-mono ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-              EMOTIONAL INTELLIGENCE COMPETENCIES // 15 BEHAVIORAL ITEMS
+              15 behavioural items
             </p>
           </div>
         </div>
@@ -241,15 +241,13 @@ export default function EQAssessment({
               animate="center"
               exit="exit"
               transition={{ duration: 0.22, ease: "easeInOut" }}
-              className={`w-full p-6 md:p-10 rounded-2xl border transition-all ${
-                isDarkMode ? "bg-slate-900/60 border-slate-850 shadow-2xl shadow-black/40" : "bg-white border-slate-200 shadow-xl shadow-slate-150/40"
+              className={`w-full p-6 md:p-10 rounded-lg border transition-colors ${
+                isDarkMode ? "bg-slate-900/40 border-slate-800" : "bg-white border-slate-200"
               } flex flex-col justify-between space-y-8 flex-1`}
             >
-              {/* Card Meta Row */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <span className={`w-2.5 h-2.5 rounded-full animate-pulse bg-indigo-500`} />
-                  <span className={`text-[10px] font-mono uppercase tracking-wider ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
+                  <span className={`text-xs font-mono tabular-nums ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
                     Statement {currentIndex + 1} of {EQ_STATEMENTS.length}
                   </span>
                 </div>

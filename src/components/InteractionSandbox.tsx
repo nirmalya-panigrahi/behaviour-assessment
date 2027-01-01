@@ -248,27 +248,24 @@ export default function InteractionSandbox({
     <div ref={containerRef} className="space-y-6 w-full">
       {/* Simulation status controller */}
       {!isPlaying ? (
-        <div className={`p-8 rounded-2xl border text-center space-y-5 ${
-          isDarkMode ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200 shadow-sm"
+        <div className={`p-8 rounded-lg border text-center space-y-5 ${
+          isDarkMode ? "bg-slate-900/40 border-slate-800" : "bg-white border-slate-200"
         }`}>
-          <div className="mx-auto w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 mb-2">
-            <Crosshair className="w-6 h-6 text-emerald-500 animate-pulse" />
-          </div>
           <div className="space-y-2 max-w-lg mx-auto">
-            <h3 className="text-lg font-bold">Giunti Multi-Quadrant Hazard Monitor</h3>
-            <p className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
-              Test your reactive latency under selective distraction. Target circles <span className="text-emerald-500 font-bold">(○)</span> will spawn at random rates in the four tracking quadrants. You must tap them as fast as possible while completely ignoring the distracting square blocks <span className="text-rose-500 font-bold">(□)</span>.
+            <h3 className="text-base font-semibold">Four-Quadrant Attention Monitor</h3>
+            <p className={`text-sm leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+              Tap circular targets <span className="text-emerald-500 font-medium">(○)</span> as they appear across the four quadrants. Ignore square distractors <span className="text-rose-500 font-medium">(□)</span>.
             </p>
           </div>
           <button
             onClick={startSequence}
-            className={`px-8 py-3.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:scale-[1.02] cursor-pointer ${
+            className={`px-5 py-2.5 rounded text-xs font-medium transition-colors cursor-pointer ${
               isDarkMode
-                ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/10"
-                : "bg-slate-900 hover:bg-slate-800 text-white shadow-slate-900/20"
+                ? "bg-slate-100 hover:bg-white text-slate-900"
+                : "bg-slate-900 hover:bg-slate-800 text-white"
             }`}
           >
-            Launch Hazard Sandbox Sequence
+            Start task
           </button>
         </div>
       ) : (

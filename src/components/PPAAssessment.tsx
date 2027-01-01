@@ -223,9 +223,8 @@ export default function PPAAssessment({
           </button>
           <div className={`h-4 w-px ${isDarkMode ? "bg-slate-850" : "bg-slate-200"}`}></div>
           <div className="flex items-center space-x-2">
-            <ShieldCheck className="w-4 h-4 text-slate-500 animate-pulse" />
-            <span className={`text-xs font-mono font-bold uppercase tracking-wider ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
-              Thomas International PPA (DISC Profile)
+            <span className={`text-sm font-semibold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+              Thomas International PPA
             </span>
           </div>
         </div>

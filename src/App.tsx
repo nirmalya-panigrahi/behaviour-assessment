@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ALL_SJT_TESTS } from "./data/sjtScenarios";
 import SJTDashboard from "./components/SJTDashboard";
 import PacedMatrix from "./components/PacedMatrix";
@@ -28,6 +28,10 @@ export default function App() {
     return saved ? saved === "dark" : true;
   });
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkMode);
+  }, [isDarkMode]);
+
   const toggleTheme = () => {
     setIsDarkMode(prev => {
       const next = !prev;
@@ -38,12 +42,12 @@ export default function App() {
 
   const handleSelectTest = (test: SJTTest) => {
     setSelectedTest(test);
-    setActiveResult(null); // Clear previous results when starting new test
+    setActiveResult(null);
   };
 
   const handleTestComplete = (result: TestResult) => {
     setActiveResult(result);
-    setSelectedTest(null); // Return to dashboard view which will display results
+    setSelectedTest(null);
   };
 
   const handleCancelTest = () => {
@@ -55,7 +59,7 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-200 ${isDarkMode ? "bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"} selection:bg-indigo-500/30 selection:text-indigo-200`}>
+    <div className={`min-h-screen transition-colors duration-150 ${isDarkMode ? "bg-[#0B0F17] text-slate-100" : "bg-slate-50 text-slate-900"} selection:bg-blue-500/20 selection:text-blue-700 dark:selection:text-blue-200`}>
       {selectedTest ? (
         selectedTest.id === "bva-attitudes-behave" ? (
           <ForcedChoice

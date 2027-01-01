@@ -367,42 +367,29 @@ export default function PXTAssessment({
               transition={{ duration: 0.25, ease: "easeInOut" }}
               className="w-full"
             >
-              {/* Main Prompt Card */}
-              <div className={`p-6 md:p-8 rounded-2xl border transition-all duration-300 relative overflow-hidden ${
+              <div className={`p-6 md:p-8 rounded-lg border transition-colors duration-150 ${
                 isDarkMode 
-                  ? "bg-slate-900/60 border-slate-800/80 shadow-2xl shadow-indigo-950/10" 
-                  : "bg-white border-slate-200/80 shadow-xl shadow-slate-100/50"
+                  ? "bg-slate-900/40 border-slate-800" 
+                  : "bg-white border-slate-200"
               }`}>
-                {/* Visual Accent Corner for Question Types */}
-                <div className={`absolute top-0 right-0 w-24 h-24 -mr-12 -mt-12 rounded-full blur-2xl opacity-20 ${
-                  currentItem.type === "aptitude" ? "bg-amber-500" : "bg-indigo-500"
-                }`} />
-
-                {/* Subheading Badge & Timer */}
-                <div className="flex items-center justify-between border-b pb-4 mb-6 border-slate-100 dark:border-slate-850">
+                <div className={`flex items-center justify-between border-b pb-4 mb-6 ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}>
                   <div className="flex items-center space-x-2">
                     {currentItem.type === "behavioral" ? (
-                      <>
-                        <Sliders className="w-4 h-4 text-indigo-400" />
-                        <span className={`text-xs font-mono font-bold uppercase tracking-wider ${isDarkMode ? "text-indigo-400" : "text-indigo-600"}`}>
-                          Behavioral Metric: {PXT_DIMENSIONS.find(d => d.id === currentItem.dimension)?.name}
-                        </span>
-                      </>
+                      <span className={`text-xs font-medium ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                        {PXT_DIMENSIONS.find(d => d.id === currentItem.dimension)?.name}
+                      </span>
                     ) : (
-                      <>
-                        <Brain className="w-4 h-4 text-amber-500 animate-pulse" />
-                        <span className={`text-xs font-mono font-bold uppercase tracking-wider ${isDarkMode ? "text-amber-400" : "text-amber-600"}`}>
-                          Cognitive Aptitude
-                        </span>
-                      </>
+                      <span className={`text-xs font-medium ${isDarkMode ? "text-amber-400" : "text-amber-700"}`}>
+                        Cognitive Aptitude
+                      </span>
                     )}
                   </div>
 
                   {currentItem.type === "aptitude" && (
-                    <div className="flex items-center space-x-2">
-                      <Clock className={`w-3.5 h-3.5 ${timeLeft <= 10 ? "text-rose-500 animate-bounce" : "text-slate-400"}`} />
-                      <span className={`text-xs font-mono font-bold ${
-                        timeLeft <= 10 ? "text-rose-500 font-extrabold" : isDarkMode ? "text-slate-300" : "text-slate-700"
+                    <div className="flex items-center space-x-1.5 font-mono tabular-nums">
+                      <Clock className={`w-3.5 h-3.5 ${timeLeft <= 10 ? "text-rose-500" : "text-slate-400"}`} />
+                      <span className={`text-xs font-medium ${
+                        timeLeft <= 10 ? "text-rose-500" : isDarkMode ? "text-slate-300" : "text-slate-700"
                       }`}>
                         {timeLeft}s remaining
                       </span>

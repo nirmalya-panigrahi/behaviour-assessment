@@ -3,7 +3,7 @@ import { SJTTest, SJTScenario } from "../types";
 export const CUSTOM_SJT_TEST: SJTTest = {
   id: "sjt-attitudes-behave",
   title: "Custom SJTs: Attitudes & Behaviors",
-  description: "Evaluate your situational judgement across realistic corporate workplace scenarios. Practice resolving inter-personal team disputes, operational budget crises, and ethical compliance challenges in an enterprise chat stream.",
+  description: "Six workplace scenarios covering interpersonal conflict, budget constraints, and compliance decisions in a threaded message format.",
   category: "Leadership & Behaviors",
   difficulty: "Intermediate",
   estimatedTime: "15 mins",
@@ -247,7 +247,7 @@ export const CUSTOM_SJT_TEST: SJTTest = {
       senderAvatar: "bg-amber-600 text-white",
       timestamp: "3:30 PM",
       channel: "#compliance-sales",
-      messageText: "We have an incredible opportunity to close a enterprise deal with a major healthcare provider in Munich. However, their security onboarding team requires a signed SOC 2 Type II attestation report. Our official audit report is scheduled to be completed next month. Arthur has requested that we send them our current draft audit report, but change the status date in the PDF footer to 'Active' to prevent delaying the deal closing. What is our stance?",
+      messageText: "A major healthcare provider in Munich requires a signed SOC 2 Type II report before closing. Our final audit report arrives next month. Arthur has asked us to send the draft report with the PDF footer date edited to 'Active' to avoid delaying the close. How should we proceed?",
       contextDetails: `**Legal Risk Matrix:**
 - **Falsification of Audit Documents:** Constitutes fraud, breach of contract, and can lead to immediate criminal liability under European healthcare data regulations (GDPR).
 - **Deal Value:** $450,000.
@@ -289,111 +289,111 @@ export const CUSTOM_SJT_TEST: SJTTest = {
 export const BARRETT_VALUES_TEST: SJTTest = {
   id: "bva-attitudes-behave",
   title: "Barrett Values (BVA): Attitudes & Behaviors",
-  description: "Map your core driving motivations and professional behaviors. Use an interactive Kanban card-sorting interface to organize 100 standalone value attributes into priority layers.",
+  description: "Sort 100 workplace values into Core to Me (exact limit of 5), Desirable, and Irrelevant categories.",
   category: "Attitudes / Behave",
   difficulty: "Beginner",
   estimatedTime: "10 mins",
-  scenarios: [] // Handled dynamically via ForcedChoice Card Sorting
+  scenarios: []
 };
 
 export const SCHWARTZ_VALUES_TEST: SJTTest = {
   id: "svq-attitudes-behave",
   title: "Schwartz Values (SVQ): Attitudes & Behaviors",
-  description: "Map your universal behavioral motivators using 57 distinct self-direction statements. Rate each motivator on a non-linear 9-point scale from -1 (Opposed to my values) to 7 (Of supreme importance) using a discrete radio-toggle scaler.",
+  description: "Rate 57 motivational statements on a 9-point scale from -1 (Opposed) to 7 (Supreme importance) across 10 value dimensions.",
   category: "Attitudes / Behave",
   difficulty: "Beginner",
   estimatedTime: "12 mins",
-  scenarios: [] // Handled dynamically via LinearScaler SVQ Survey
+  scenarios: []
 };
 
 export const MERCER_VALUES_TEST: SJTTest = {
   id: "mercer-attitudes-behave",
   title: "Workplace Culture (Mercer)",
-  description: "Map your operational preference profile across 10 core polar-opposite workplace dynamics. Rate each opposing scenario using a 5-point proximity scaler to identify your optimal workplace culture match.",
+  description: "Score 10 opposing workplace preference pairs on a 5-point bipolar scale.",
   category: "Attitudes / Behave",
   difficulty: "Beginner",
   estimatedTime: "8 mins",
-  scenarios: [] // Handled dynamically via polar boundaries
+  scenarios: []
 };
 
 export const EQ_I_TEST: SJTTest = {
   id: "eq-attitudes-behave",
   title: "EQ-i 2.0 Attitudes / Behave",
-  description: "Evaluate your emotional intelligence competencies across empathy, stress tolerance, and emotional self-awareness. Rate your behavioral self-reflection using a continuous 5-step frequency scale.",
+  description: "15 self-report items measuring empathy, stress tolerance, and emotional awareness on a 5-point frequency scale.",
   category: "Attitudes / Behave",
   difficulty: "Beginner",
   estimatedTime: "6 mins",
-  scenarios: [] // Handled dynamically via LinearScaler EQ Survey
+  scenarios: []
 };
 
 export const MSCEIT_TEST: SJTTest = {
   id: "msceit-attitudes-behave",
   title: "MSCEIT (EQ Ability)",
-  description: "Evaluate your cognitive emotional ability through realistic vignettes detailing workplace emotional states. Rate multiple response options independently to determine performance effectiveness compared against consensus expert ratings.",
+  description: "Rate four candidate responses per workplace vignette (4 vignettes total) against expert consensus scores.",
   category: "Attitudes / Behave",
   difficulty: "Advanced",
   estimatedTime: "10 mins",
-  scenarios: [] // Handled dynamically via multi-row stacked slider matrix
+  scenarios: []
 };
 
 export const PEC_TEST: SJTTest = {
   id: "pec-attitudes-behave",
   title: "Profile of Emotion (PEC) Attitudes / Behave",
-  description: "Evaluate your intrapersonal emotional regulation and interpersonal empathy states. Rate each behavioral statement using a clean, non-colored 5-step agreement scaler from Strongly Disagree to Strongly Agree.",
+  description: "8 items measuring intrapersonal regulation and interpersonal empathy on a 5-point agreement scale.",
   category: "Attitudes / Behave",
   difficulty: "Beginner",
   estimatedTime: "5 mins",
-  scenarios: [] // Handled dynamically via agreement-based LinearScaler
+  scenarios: []
 };
 
 export const PPA_TEST: SJTTest = {
   id: "ppa-attitudes-behave",
   title: "Thomas International PPA Attitudes / Behave",
-  description: "Assess your workplace behavior profiles using Thomas International's Personal Profile Analysis (PPA). Complete 24 forced-choice quartets, designating adjectives that are 'Most Like' and 'Least Like' you.",
+  description: "24 forced-choice adjective quartets identifying Most Like and Least Like traits across Dominance, Influence, Steadiness, and Compliance.",
   category: "Attitudes / Behave",
   difficulty: "Intermediate",
   estimatedTime: "8 mins",
-  scenarios: [] // Handled dynamically via ForcedChoice ipsative controller
+  scenarios: []
 };
 
 export const PXT_TEST: SJTTest = {
   id: "pxt-attitudes-behave",
   title: "Profiles International PXT Attitudes / Behave",
-  description: "Evaluate your workplace behaviors and cognitive abilities in this integrated hybrid assessment. Alternates between 5-point behavioral style statements and timed numerical estimation word problems.",
+  description: "12 alternating items combining 5-point behavioral ratings and timed numerical aptitude problems.",
   category: "Attitudes / Behave",
   difficulty: "Intermediate",
   estimatedTime: "10 mins",
-  scenarios: [] // Handled dynamically via hybrid PXTAssessment
+  scenarios: []
 };
 
 export const SACS_CWB_TEST: SJTTest = {
   id: "sacs-cwb-attitudes-behave",
   title: "SACS Behavior (CWB) Attitudes / Behave",
-  description: "Assess tendencies related to unauthorized absenteeism, workplace safety violations, and operational non-compliance under pressure. Completes a 12-item behavior evaluation utilizing high-contrast frequency options.",
+  description: "12 frequency items covering absenteeism, safety shortcuts, and policy non-compliance under pressure.",
   category: "Attitudes / Behave",
   difficulty: "Beginner",
   estimatedTime: "6 mins",
-  scenarios: [] // Handled dynamically via CWB frequency assessment component
+  scenarios: []
 };
 
 export const REID_REPORT_TEST: SJTTest = {
   id: "reid-report-attitudes-behave",
   title: "Reid Report Integrity Attitudes / Behave",
-  description: "Evaluate attitudes toward honesty, personal integrity, and organizational compliance. Features point-blank statement evaluations regarding workplace theft and personal choices with active rapid response limits.",
+  description: "12 timed Agree/Disagree items covering theft attitudes, policy compliance, and honesty (5s per item).",
   category: "Attitudes / Behave",
   difficulty: "Beginner",
   estimatedTime: "5 mins",
-  scenarios: [] // Handled dynamically via ReidReportAssessment with <BinaryTriage/>
+  scenarios: []
 };
 
 export const GIUNTI_SAFETY_TEST: SJTTest = {
   id: "giunti-safety-test",
   title: "Giunti Safety Test Attitudes / Behave",
-  description: "Assess reaction latencies and selective attention under distraction. Features a 4-quadrant interactive tracker where targets must be tapped while avoiding distractors, simulating real-time hazard monitoring environments.",
+  description: "Four-quadrant selective attention and reaction latency task measuring target accuracy under distraction.",
   category: "Attitudes / Behave",
   difficulty: "Intermediate",
   estimatedTime: "3 mins",
-  scenarios: [] // Handled dynamically via GiuntiSafetyAssessment with <InteractionSandbox/>
+  scenarios: []
 };
 
 export const ALL_SJT_TESTS: SJTTest[] = [

@@ -183,7 +183,7 @@ export default function PECAssessment({
           <div>
             <h1 className="text-sm font-bold tracking-tight">Profile of Emotion (PEC)</h1>
             <p className={`text-[10px] font-mono ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-              INTRAPERSONAL & INTERPERSONAL EMOTIONAL PROFILE // 8 AGREEMENT ITEMS
+              8 agreement items
             </p>
           </div>
         </div>
@@ -231,7 +231,7 @@ export default function PECAssessment({
 
         {/* Validation Error Alert Banner */}
         {validationError && (
-          <div id="validation-error-banner" className="p-4 rounded-xl border border-red-900/40 bg-red-950/15 text-red-400 text-xs flex items-center space-x-2 animate-bounce">
+          <div id="validation-error-banner" className="p-3.5 rounded-lg border border-red-900/40 bg-red-950/15 text-red-400 text-xs flex items-center space-x-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{validationError}</span>
           </div>
@@ -250,8 +250,8 @@ export default function PECAssessment({
               transition={{ duration: 0.22, ease: "easeInOut" }}
               className={`w-full p-6 md:p-10 rounded-2xl border transition-all ${
                 isDarkMode 
-                  ? "bg-slate-900/60 border-slate-850 shadow-2xl shadow-black/40" 
-                  : "bg-white border-slate-200 shadow-xl shadow-slate-150/40"
+                  ? "bg-slate-900/40 border-slate-800" 
+                  : "bg-white border-slate-200"
               } flex flex-col justify-between space-y-8 flex-1`}
             >
               {/* Card Meta Row */}

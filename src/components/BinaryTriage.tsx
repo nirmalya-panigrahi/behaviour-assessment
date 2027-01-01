@@ -67,24 +67,23 @@ export default function BinaryTriage({
 
   return (
     <div className="space-y-6">
-      {/* Dynamic Timer Progress Bar */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between font-mono text-xs">
+        <div className="flex items-center justify-between font-mono text-xs tabular-nums">
           <div className="flex items-center space-x-1.5">
-            <Clock className={`w-3.5 h-3.5 ${isUrgent ? "text-rose-500 animate-pulse" : "text-slate-400"}`} />
-            <span className={isUrgent ? "text-rose-500 font-bold" : "text-slate-400"}>
-              TIME REMAINING: {(timeLeft / 1000).toFixed(2)}s
+            <Clock className={`w-3.5 h-3.5 ${isUrgent ? "text-rose-500" : "text-slate-400"}`} />
+            <span className={isUrgent ? "text-rose-500 font-medium" : "text-slate-400"}>
+              {(timeLeft / 1000).toFixed(2)}s remaining
             </span>
           </div>
           {isUrgent && (
-            <span className="text-[10px] uppercase text-rose-500 font-extrabold tracking-widest animate-bounce">
-              Hurry! Limit Approaching
+            <span className="text-xs text-rose-500 font-medium">
+              Time limit near
             </span>
           )}
         </div>
-        <div className={`w-full h-2 rounded-full overflow-hidden ${isDarkMode ? "bg-slate-950" : "bg-slate-200"}`}>
+        <div className={`w-full h-1.5 overflow-hidden ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`}>
           <div
-            className={`h-full transition-all duration-75 rounded-full ${
+            className={`h-full transition-all duration-75 ${
               isUrgent ? "bg-rose-500" : "bg-slate-800 dark:bg-slate-200"
             }`}
             style={{ width: `${pctRemaining}%` }}
@@ -92,50 +91,39 @@ export default function BinaryTriage({
         </div>
       </div>
 
-      {/* Binary Choice buttons */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-        {/* AGREE Option */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
         <button
           onClick={() => handleChoice("Agree")}
-          className={`group flex items-center justify-between p-5 rounded-2xl border text-left font-bold transition-all duration-200 cursor-pointer ${
+          className={`group flex items-center justify-between p-4 rounded-lg border text-left transition-colors duration-150 cursor-pointer ${
             isDarkMode
-              ? "bg-slate-900 border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-950/10 text-emerald-400"
-              : "bg-white border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/30 text-emerald-600 shadow-sm"
+              ? "bg-slate-900 border-slate-800 hover:border-emerald-500/60 hover:bg-emerald-950/20 text-emerald-400"
+              : "bg-white border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 text-emerald-700"
           }`}
         >
-          <div className="space-y-1">
-            <p className="text-base font-extrabold tracking-tight">AGREE</p>
-            <p className={`text-xs ${isDarkMode ? "text-slate-500" : "text-slate-400"} font-mono`}>
-              Indicates compliance with the statement
+          <div className="space-y-0.5">
+            <p className="text-sm font-semibold">Agree</p>
+            <p className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+              Accept statement
             </p>
           </div>
-          <div className={`p-2.5 rounded-xl transition-all ${
-            isDarkMode ? "bg-slate-950 group-hover:bg-emerald-500/10" : "bg-slate-100 group-hover:bg-emerald-100"
-          }`}>
-            <Check className="w-5 h-5" />
-          </div>
+          <Check className="w-4 h-4 shrink-0" />
         </button>
 
-        {/* DISAGREE Option */}
         <button
           onClick={() => handleChoice("Disagree")}
-          className={`group flex items-center justify-between p-5 rounded-2xl border text-left font-bold transition-all duration-200 cursor-pointer ${
+          className={`group flex items-center justify-between p-4 rounded-lg border text-left transition-colors duration-150 cursor-pointer ${
             isDarkMode
-              ? "bg-slate-900 border-slate-800 hover:border-rose-500/50 hover:bg-rose-950/10 text-rose-400"
-              : "bg-white border-slate-200 hover:border-rose-500 hover:bg-rose-50/30 text-rose-600 shadow-sm"
+              ? "bg-slate-900 border-slate-800 hover:border-rose-500/60 hover:bg-rose-950/20 text-rose-400"
+              : "bg-white border-slate-200 hover:border-rose-500 hover:bg-rose-50/40 text-rose-700"
           }`}
         >
-          <div className="space-y-1">
-            <p className="text-base font-extrabold tracking-tight">DISAGREE</p>
-            <p className={`text-xs ${isDarkMode ? "text-slate-500" : "text-slate-400"} font-mono`}>
-              Indicates rejection of the statement
+          <div className="space-y-0.5">
+            <p className="text-sm font-semibold">Disagree</p>
+            <p className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+              Reject statement
             </p>
           </div>
-          <div className={`p-2.5 rounded-xl transition-all ${
-            isDarkMode ? "bg-slate-950 group-hover:bg-rose-500/10" : "bg-slate-100 group-hover:bg-rose-100"
-          }`}>
-            <X className="w-5 h-5" />
-          </div>
+          <X className="w-4 h-4 shrink-0" />
         </button>
       </div>
 

@@ -25,7 +25,7 @@ export const SVQ_DIMENSIONS: SVQDimension[] = [
     name: "Stimulation",
     description: "Excitement, novelty, and challenge in life.",
     color: "amber",
-    detailedDesc: "You thrive on novelty, physical or intellectual risks, and highly dynamic projects. You prefer constant evolution and challenge over predictable operational routines."
+    detailedDesc: "Preference for novelty, calculated risk, and changing projects over predictable operational routines."
   },
   {
     id: "hedonism",
@@ -39,7 +39,7 @@ export const SVQ_DIMENSIONS: SVQDimension[] = [
     name: "Achievement",
     description: "Personal success through demonstrating competence according to social standards.",
     color: "emerald",
-    detailedDesc: "You are highly motivated by demonstrating mastery, executing elite craft, and receiving objective peer or industry recognition for your functional contributions."
+    detailedDesc: "Motivated by competence, measurable craft quality, and objective peer recognition."
   },
   {
     id: "power",
@@ -53,7 +53,7 @@ export const SVQ_DIMENSIONS: SVQDimension[] = [
     name: "Security",
     description: "Safety, harmony, and stability of society, relationships, and self.",
     color: "blue",
-    detailedDesc: "You seek stability, risk mitigation, operational predictability, and structural safety. For you, sustainable systems and clear organizational safety nets are paramount."
+    detailedDesc: "Preference for stability, risk mitigation, predictable processes, and clear safeguards."
   },
   {
     id: "conformity",

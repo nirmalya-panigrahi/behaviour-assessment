@@ -246,7 +246,7 @@ export default function SACSAssessment({
           <div>
             <h1 className="text-sm font-bold tracking-tight">SACS Behavior (CWB)</h1>
             <p className={`text-[10px] font-mono ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-              COUNTERPRODUCTIVE WORK BEHAVIOR ASSESSMENT // 12 FREQUENCY STATEMENT ITEMS
+              12 frequency items
             </p>
           </div>
         </div>
@@ -307,7 +307,7 @@ export default function SACSAssessment({
 
           {/* Validation Error Alert Banner */}
           {validationError && (
-            <div id="validation-error-banner" className="p-4 rounded-xl border border-red-900/40 bg-red-950/15 text-red-400 text-xs flex items-center space-x-2 animate-bounce">
+            <div id="validation-error-banner" className="p-3.5 rounded-lg border border-red-900/40 bg-red-950/15 text-red-400 text-xs flex items-center space-x-2">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{validationError}</span>
             </div>
@@ -326,8 +326,8 @@ export default function SACSAssessment({
                 transition={{ duration: 0.22, ease: "easeInOut" }}
                 className={`w-full p-6 md:p-10 rounded-2xl border transition-all ${
                   isDarkMode 
-                    ? "bg-slate-900/60 border-slate-850 shadow-2xl shadow-black/40" 
-                    : "bg-white border-slate-200 shadow-xl shadow-slate-150/40"
+                    ? "bg-slate-900/40 border-slate-800" 
+                    : "bg-white border-slate-200"
                 } flex flex-col justify-between space-y-8 flex-1`}
               >
                 {/* Card Meta Row */}
@@ -356,7 +356,7 @@ export default function SACSAssessment({
                   <span className={`text-xs font-mono font-extrabold uppercase tracking-widest ${isDarkMode ? "text-rose-500/80" : "text-rose-600/80"}`}>
                     Assessment Tendency Statement
                   </span>
-                  <div className="border-l-4 border-slate-800 dark:border-slate-200 pl-4 md:pl-6">
+                  <div>
                     <h2 className={`text-xl md:text-3xl font-extrabold tracking-tight leading-relaxed font-sans ${
                       isDarkMode ? "text-white" : "text-slate-950"
                     }`}>
@@ -474,20 +474,16 @@ export default function SACSAssessment({
         {showTelemetryConsole && (
           <aside className={`lg:col-span-1 w-full rounded-2xl border p-4 transition-all h-[520px] lg:h-[630px] flex flex-col ${
             isDarkMode 
-              ? "bg-slate-900/40 border-slate-850 shadow-xl" 
-              : "bg-slate-100/50 border-slate-200 shadow-sm"
+              ? "bg-slate-900/40 border-slate-800" 
+              : "bg-white border-slate-200"
           }`}>
-            <div className="flex items-center justify-between pb-3 border-b border-dashed border-slate-800/10 dark:border-slate-100/10">
-              <div className="flex items-center space-x-2">
-                <ShieldAlert className="w-4 h-4 text-rose-500 animate-pulse" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider">
-                  Telemetry Console
-                </span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[9px] font-mono text-slate-400">ACTIVE</span>
-              </div>
+            <div className={`flex items-center justify-between pb-3 border-b ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}>
+              <span className="text-xs font-medium">
+                Event Log
+              </span>
+              <span className="text-[11px] font-mono tabular-nums text-slate-400">
+                {telemetryLogs.length} events
+              </span>
             </div>
 
             <div className="p-3 my-3 rounded-lg border bg-slate-950 text-slate-300 border-slate-900 text-[11px] font-mono space-y-1.5 leading-normal">

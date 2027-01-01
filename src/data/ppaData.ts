@@ -10,10 +10,10 @@ export interface PPAQuartet {
 }
 
 export const PPA_DIMENSIONS = [
-  { id: "D", name: "Dominance (D)", desc: "The urge to control, direct, and conquer challenges. High scorers are assertive, bold, and highly result-oriented." },
-  { id: "I", name: "Influence (I)", desc: "The urge to interact, persuade, and inspire others. High scorers are outgoing, expressive, and highly relationship-driven." },
-  { id: "S", name: "Steadiness (S)", desc: "The urge to support, stabilize, and harmonize. High scorers are calm, patient, supportive, and consistent." },
-  { id: "C", name: "Compliance (C)", desc: "The urge to analyze, align, and conform to standards. High scorers are precise, logical, careful, and systematic." }
+  { id: "D", name: "Dominance (D)", desc: "Focus on control, direction, and overcoming obstacles. High scorers are assertive, direct, and results-oriented." },
+  { id: "I", name: "Influence (I)", desc: "Focus on communication, persuasion, and rapport. High scorers are outgoing, expressive, and relationship-oriented." },
+  { id: "S", name: "Steadiness (S)", desc: "Focus on support, stability, and pace. High scorers are calm, patient, dependable, and consistent." },
+  { id: "C", name: "Compliance (C)", desc: "Focus on analysis, accuracy, and standards. High scorers are precise, methodical, careful, and systematic." }
 ];
 
 export const PPA_QUARTETS: PPAQuartet[] = [

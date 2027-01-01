@@ -169,10 +169,10 @@ export default function ForcedChoice({ onComplete, onCancel, allocationMode, isD
               initial={{ scale: 0.95, y: 15 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 15 }}
-              className={`${isDarkMode ? "bg-slate-900 border-rose-500/50 shadow-rose-950/30" : "bg-white border-rose-500 shadow-2xl text-slate-900"} p-6 rounded-xl max-w-md w-full border text-center space-y-4`}
+              className={`${isDarkMode ? "bg-slate-900 border-rose-500/40" : "bg-white border-rose-300 text-slate-900"} p-6 rounded-lg max-w-md w-full border text-center space-y-4`}
             >
-              <div className={`mx-auto w-12 h-12 ${isDarkMode ? "bg-rose-950/50 border-rose-500/50 text-rose-400" : "bg-rose-50 border-rose-300 text-rose-600"} rounded-full flex items-center justify-center`}>
-                <AlertTriangle className="w-6 h-6 animate-pulse" />
+              <div className={`mx-auto w-10 h-10 ${isDarkMode ? "bg-rose-950/50 text-rose-400" : "bg-rose-50 text-rose-600"} rounded-full flex items-center justify-center`}>
+                <AlertTriangle className="w-5 h-5" />
               </div>
               <h3 className={`text-base font-bold ${isDarkMode ? "text-rose-400" : "text-rose-600"} font-mono`}>CONSTRAINT BREACH</h3>
               <p className={`text-xs ${isDarkMode ? "text-slate-300" : "text-slate-700"} leading-relaxed`}>
@@ -203,33 +203,27 @@ export default function ForcedChoice({ onComplete, onCancel, allocationMode, isD
           </button>
           <div className={`h-4 w-px ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`}></div>
           <div className="flex items-center space-x-2">
-            <Award className="w-4 h-4 text-indigo-500 animate-pulse" />
-            <span className={`font-mono text-xs ${isDarkMode ? "text-slate-400" : "text-slate-600"} font-semibold uppercase tracking-wider`}>
-              Core Values Profile Evaluation (BVA)
+            <span className={`text-sm font-semibold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+              Barrett Values Sort
             </span>
           </div>
         </div>
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-3">
           <button
             onClick={toggleTheme}
-            className={`p-1.5 rounded transition-colors ${isDarkMode ? "bg-slate-900 hover:bg-slate-800 text-yellow-400" : "bg-slate-100 hover:bg-slate-200 text-slate-600"}`}
-            title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            className={`p-1.5 rounded border transition-colors cursor-pointer ${isDarkMode ? "border-slate-800 hover:bg-slate-900 text-slate-300" : "border-slate-200 hover:bg-slate-100 text-slate-600"}`}
+            title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
           >
             {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           </button>
-          <div className={`h-4 w-px ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`}></div>
-          <div className={`text-xs font-mono hidden sm:block ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-            ALLOCATION MODE: <strong className="text-indigo-600 dark:text-indigo-400">kanban_card_sort</strong>
-          </div>
-          <div className={`h-4 w-px hidden sm:block ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`}></div>
           {isReadyToSubmit ? (
             <button
               onClick={handleSubmit}
-              className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold rounded flex items-center space-x-1.5 tracking-wider uppercase transition-all shadow-md shadow-emerald-950/40 active:scale-95 animate-bounce"
+              className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium rounded flex items-center space-x-1 transition-colors cursor-pointer"
             >
-              <span>SUBMIT EVALUATION</span>
-              <ChevronRight className="w-4 h-4" />
+              <span>Submit</span>
+              <ChevronRight className="w-3.5 h-3.5" />
             </button>
           ) : (
             <div className={`text-xs px-3 py-1.5 rounded font-mono ${isDarkMode ? "bg-slate-900 border border-slate-800 text-slate-400" : "bg-slate-100 border border-slate-200 text-slate-600"}`}>

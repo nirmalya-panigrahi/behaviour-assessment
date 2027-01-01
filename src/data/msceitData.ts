@@ -66,7 +66,7 @@ export const MSCEIT_SCENARIOS: MSCEITScenario[] = [
   {
     id: "msceit-3",
     title: "Security Delay Conflict",
-    vignette: "A product launch has been delayed due to an unforeseen security vulnerability. The product manager is highly frustrated and angry at the QA team for discovering it 'too late' in the cycle, while the QA lead feels demoralized and unappreciated for raising a critical risk that saved the company from a compliance catastrophe. The resulting team tension is paralyzing product development.",
+    vignette: "A product launch is delayed by a newly discovered security vulnerability. The product manager blames QA for finding it late, while the QA lead feels undervalued for catching a major compliance risk. Team friction has stalled release planning.",
     options: [
       {
         id: "msceit-3-opt-a",

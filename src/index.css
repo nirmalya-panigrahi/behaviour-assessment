@@ -1,1 +1,40 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Map any legacy non-standard slate steps used in existing components */
+  --color-slate-150: #e9eef4;
+  --color-slate-250: #d5dde7;
+  --color-slate-350: #b0bccb;
+  --color-slate-405: #8a99ad;
+  --color-slate-650: #3d4d63;
+  --color-slate-655: #3a495f;
+  --color-slate-750: #253347;
+  --color-slate-850: #162032;
+  --color-slate-855: #141e30;
+  --color-indigo-650: #4338ca;
+  --color-indigo-750: #3730a3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

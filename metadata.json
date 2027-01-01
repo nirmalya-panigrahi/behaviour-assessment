@@ -1,6 +1,6 @@
 {
-  "name": "Remix: Situational Judgement Testing Suite",
-  "description": "A modern assessment platform to practice and master Situational Judgement Tests (SJTs) for corporate workplaces, featuring interactive chat-based simulation threads.",
+  "name": "Advanced Behaviour Assessments",
+  "description": "Structured behavioural, values, emotional intelligence, integrity, and safety assessment suite with client-side scoring and reporting.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

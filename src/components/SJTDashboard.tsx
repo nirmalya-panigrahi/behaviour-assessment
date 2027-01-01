@@ -72,6 +72,7 @@ export default function SJTDashboard({
 }: SJTDashboardProps) {
   const [history, setHistory] = useState<TestResult[]>([]);
   const [selectedHistoryResult, setSelectedHistoryResult] = useState<TestResult | null>(null);
+  const [activeFilter, setActiveFilter] = useState<string>("All");
 
   // Load history from localStorage
   useEffect(() => {
@@ -101,19 +102,15 @@ export default function SJTDashboard({
   }, [activeResult]);
 
   const handleClearHistory = () => {
-    if (window.confirm("Are you sure you want to clear all your assessment history?")) {
-      saveHistory([]);
-      setSelectedHistoryResult(null);
-    }
+    saveHistory([]);
+    setSelectedHistoryResult(null);
   };
 
   const handleResetModule = (testId: string) => {
-    if (window.confirm("Are you sure you want to reset this module's evaluation? Your previous score and profile will be cleared, allowing you to retake the test afresh.")) {
-      const updated = history.filter(h => h.testId !== testId);
-      saveHistory(updated);
-      if (selectedHistoryResult?.testId === testId) {
-        setSelectedHistoryResult(null);
-      }
+    const updated = history.filter(h => h.testId !== testId);
+    saveHistory(updated);
+    if (selectedHistoryResult?.testId === testId) {
+      setSelectedHistoryResult(null);
     }
   };
 
@@ -489,19 +486,19 @@ export default function SJTDashboard({
   const getFeedbackSummaryText = (percentage: number, traitName: string) => {
     if (percentage >= 85) {
       return {
-        title: "Executive Director Alignment",
-        desc: `Exceptional. You score in the top tier of tactical leadership. Your responses prioritize high compliance, elegant diplomatic compromises, and rapid project delivery. Your style heavily leans towards ${traitName || 'Structured Optimizations'}.`
+        title: "High Governance Alignment",
+        desc: `Responses consistently balance compliance, stakeholder alignment, and delivery deadlines. Primary trait: ${traitName || "Structured Execution"}.`
       };
     }
     if (percentage >= 65) {
       return {
-        title: "Adaptive Team Manager",
-        desc: `Strong and balanced. You make highly professional choices that maintain project alignment and satisfy critical goals. Your primary steering trait is ${traitName || 'Collaborative Management'}. You can further optimize by taking firmer stances in ethical grey zones.`
+        title: "Moderate Alignment",
+        desc: `Responses generally maintain project stability and policy adherence. Primary trait: ${traitName || "Collaborative Resolution"}. Review lower-scoring items for stricter risk handling.`
       };
     }
     return {
-      title: "Developing Coordinator",
-      desc: `Room for strategic growth. You have a tendency to defer critical decisions or adopt hands-off conflict avoidance tactics. Focus on taking authoritative moderation steps, protecting product security, and avoiding high-risk compromises.`
+      title: "Developing Judgment",
+      desc: `Responses tend to defer conflict resolution or accept avoidable risk. Focus on direct moderation, policy enforcement, and clear ownership under time pressure.`
     };
   };
 
@@ -575,14 +572,14 @@ export default function SJTDashboard({
           {/* Title Header Block */}
           <div className={`p-6 md:p-8 rounded-2xl border transition-all ${
             isDarkMode 
-              ? "bg-slate-900/40 border-slate-850 shadow-xl shadow-black/30" 
-              : "bg-white border-slate-200 shadow-lg shadow-slate-150/20"
+              ? "bg-slate-900/40 border-slate-800" 
+              : "bg-white border-slate-200"
           } space-y-4 text-left`}>
             <div className="flex items-center space-x-3">
               <div className={`p-2.5 rounded-xl ${
                 isDarkMode ? "bg-slate-900 border border-slate-800 text-slate-100" : "bg-slate-900 text-white"
               }`}>
-                <Crosshair className="w-6 h-6 text-emerald-500 animate-pulse" />
+                <Crosshair className="w-5 h-5 text-emerald-500" />
               </div>
               <div>
                 <h1 className="text-xl md:text-2xl font-bold tracking-tight">Giunti Safety Reflex Score Report</h1>
@@ -729,7 +726,7 @@ export default function SJTDashboard({
                 }`}>
                   Core Improvement Focus: {coaching.focus}
                 </span>
-                <span className="text-xs font-bold text-emerald-500">// {coaching.title}</span>
+                <span className="text-xs font-semibold text-emerald-500">{coaching.title}</span>
               </div>
               <h2 className="text-lg font-bold tracking-tight">Giunti Safety Professional Reflex Alignment Recommendation</h2>
               <p className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
@@ -859,8 +856,8 @@ export default function SJTDashboard({
           {/* Title Header Block */}
           <div className={`p-6 md:p-8 rounded-2xl border transition-all ${
             isDarkMode 
-              ? "bg-slate-900/40 border-slate-850 shadow-xl shadow-black/30" 
-              : "bg-white border-slate-200 shadow-lg shadow-slate-150/20"
+              ? "bg-slate-900/40 border-slate-800" 
+              : "bg-white border-slate-200"
           } space-y-4 text-left`}>
             <div className="flex items-center space-x-3">
               <div className={`p-2.5 rounded-xl ${
@@ -972,7 +969,7 @@ export default function SJTDashboard({
           {timeoutCount > 0 && (
             <div className="p-4 rounded-xl border border-rose-900/30 bg-rose-950/10 text-rose-400 text-xs flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Clock className="w-4 h-4 shrink-0 animate-pulse" />
+                <Clock className="w-4 h-4 shrink-0" />
                 <span>
                   <strong>Rapid Response Warning</strong>: {timeoutCount} item(s) exceeded the strict 5.00s threshold, resulting in automated Zero-Integrity fallbacks.
                 </span>
@@ -999,7 +996,7 @@ export default function SJTDashboard({
                 }`}>
                   Core Improvement Focus: {activeInsight.focus}
                 </span>
-                <span className="text-xs font-bold text-emerald-500">// {activeInsight.title}</span>
+                <span className="text-xs font-semibold text-emerald-500">{activeInsight.title}</span>
               </div>
               <h2 className="text-lg font-bold tracking-tight">Reid Professional Integrity Coaching Alignment Recommendation</h2>
               <p className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
@@ -1125,14 +1122,14 @@ export default function SJTDashboard({
           {/* Title Header Block */}
           <div className={`p-6 md:p-8 rounded-2xl border transition-all ${
             isDarkMode 
-              ? "bg-slate-900/40 border-slate-850 shadow-xl shadow-black/30" 
-              : "bg-white border-slate-200 shadow-lg shadow-slate-150/20"
+              ? "bg-slate-900/40 border-slate-800" 
+              : "bg-white border-slate-200"
           } space-y-4 text-left`}>
             <div className="flex items-center space-x-3">
               <div className={`p-2.5 rounded-xl ${
                 isDarkMode ? "bg-slate-900 border border-slate-800 text-slate-100" : "bg-slate-900 text-white"
               }`}>
-                <ShieldAlert className="w-6 h-6 text-rose-500 animate-pulse" />
+                <ShieldAlert className="w-5 h-5 text-rose-500" />
               </div>
               <div>
                 <h1 className="text-xl md:text-2xl font-bold tracking-tight">SACS Behavior (CWB) Compliance Report</h1>
@@ -1243,7 +1240,7 @@ export default function SJTDashboard({
             <div className={`p-5 rounded-2xl shrink-0 ${
               isDarkMode ? "bg-slate-950/80 border border-slate-800 text-slate-100" : "bg-slate-900 text-white"
             }`}>
-              <ShieldAlert className="w-8 h-8 text-rose-500 animate-bounce" />
+              <ShieldAlert className="w-6 h-6 text-rose-500" />
             </div>
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -1252,7 +1249,7 @@ export default function SJTDashboard({
                 }`}>
                   Worst Risk: {activeInsight.focus}
                 </span>
-                <span className="text-xs font-bold text-rose-500">// {activeInsight.title}</span>
+                <span className="text-xs font-semibold text-rose-500">{activeInsight.title}</span>
               </div>
               <h2 className="text-lg font-bold tracking-tight">CWB Professional Coaching Alignment Recommendation</h2>
               <p className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
@@ -1268,9 +1265,8 @@ export default function SJTDashboard({
             }`}>
               <div className="flex items-center justify-between pb-2 border-b border-dashed border-slate-800/10 dark:border-slate-100/10">
                 <span className="text-xs font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                  Captured Telemetry Warnings & Action Logs ({alertLogs.length})
+                  Event Log ({alertLogs.length})
                 </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               </div>
               <div className="max-h-48 overflow-y-auto space-y-2 font-mono text-[10px] leading-relaxed pr-1 scrollbar-thin">
                 {alertLogs.map((log, idx) => {
@@ -1721,14 +1717,14 @@ export default function SJTDashboard({
           {/* Title Header Block */}
           <div className={`p-6 md:p-8 rounded-2xl border transition-all ${
             isDarkMode 
-              ? "bg-slate-900/40 border-slate-850 shadow-xl shadow-black/30" 
-              : "bg-white border-slate-200 shadow-lg shadow-slate-150/20"
+              ? "bg-slate-900/40 border-slate-800" 
+              : "bg-white border-slate-200"
           } space-y-4 text-left`}>
             <div className="flex items-center space-x-3">
               <div className={`p-2.5 rounded-xl ${
                 isDarkMode ? "bg-slate-900 border border-slate-800 text-slate-100" : "bg-slate-900 text-white"
               }`}>
-                <Activity className="w-6 h-6 animate-pulse" />
+                <Activity className="w-5 h-5" />
               </div>
               <div>
                 <h1 className="text-xl md:text-2xl font-bold tracking-tight">Profile of Emotion (PEC) Report</h1>
@@ -1935,8 +1931,8 @@ export default function SJTDashboard({
           {/* Title Header Block */}
           <div className={`p-6 md:p-8 rounded-2xl border transition-all text-left ${
             isDarkMode 
-              ? "bg-slate-900/40 border-slate-850 shadow-xl shadow-black/30" 
-              : "bg-white border-slate-200 shadow-lg shadow-slate-150/20"
+              ? "bg-slate-900/40 border-slate-800" 
+              : "bg-white border-slate-200"
           } space-y-4`}>
             <div className="flex items-center space-x-3">
               <div className={`p-2.5 rounded-xl ${
@@ -1965,7 +1961,7 @@ export default function SJTDashboard({
             <div className={`p-5 rounded-2xl shrink-0 ${
               isDarkMode ? "bg-slate-950 border border-slate-800 text-slate-100" : "bg-slate-900 text-white border border-slate-950"
             }`}>
-              <ArchIcon className="w-10 h-10 text-indigo-500 dark:text-indigo-400 animate-pulse" />
+              <ArchIcon className="w-8 h-8 text-blue-500 dark:text-blue-400" />
             </div>
             <div className="space-y-2">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
@@ -2233,14 +2229,14 @@ export default function SJTDashboard({
           {/* Title Header Block */}
           <div className={`p-6 md:p-8 rounded-2xl border transition-all ${
             isDarkMode 
-              ? "bg-slate-900/40 border-slate-850 shadow-xl shadow-black/30" 
-              : "bg-white border-slate-200 shadow-lg shadow-slate-150/20"
+              ? "bg-slate-900/40 border-slate-800" 
+              : "bg-white border-slate-200"
           } space-y-4 text-left`}>
             <div className="flex items-center space-x-3">
               <div className={`p-2.5 rounded-xl ${
                 isDarkMode ? "bg-indigo-950/40 text-indigo-400" : "bg-indigo-50 text-indigo-600"
               }`}>
-                <Activity className="w-6 h-6 animate-pulse" />
+                <Activity className="w-5 h-5" />
               </div>
               <div>
                 <h1 className="text-xl md:text-2xl font-bold tracking-tight">EQ-i 2.0 Emotional Intelligence Report</h1>
@@ -2480,14 +2476,12 @@ export default function SJTDashboard({
                 {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
               <span className={`text-[10px] font-mono uppercase ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-                Barrett values profile // Verified
+                Barrett Values Report
               </span>
             </div>
           </div>
 
-          {/* Banner */}
-          <div className={`p-6 md:p-8 rounded-xl border flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/5 rounded-full blur-3xl -z-0"></div>
+          <div className={`p-6 md:p-8 rounded-lg border flex flex-col md:flex-row items-center justify-between gap-6 transition-colors duration-150 ${isDarkMode ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200"}`}>
             <div className="space-y-3 z-10 text-center md:text-left flex-1">
               <span className={`px-2.5 py-1 text-[10px] font-mono rounded border uppercase font-bold ${isDarkMode ? "bg-indigo-950/80 text-indigo-400 border-indigo-800/40" : "bg-indigo-50 text-indigo-600 border-indigo-200"}`}>
                 Professional Values Assessment (BVA)
@@ -2803,14 +2797,12 @@ export default function SJTDashboard({
                 {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
               <span className={`text-[10px] font-mono uppercase ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-                Schwartz values profile // Verified
+                Schwartz Values Report
               </span>
             </div>
           </div>
 
-          {/* Banner */}
-          <div className={`p-6 md:p-8 rounded-xl border flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/5 rounded-full blur-3xl -z-0"></div>
+          <div className={`p-6 md:p-8 rounded-lg border flex flex-col md:flex-row items-center justify-between gap-6 transition-colors duration-150 ${isDarkMode ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200"}`}>
             <div className="space-y-3 z-10 text-center md:text-left flex-1">
               <span className={`px-2.5 py-1 text-[10px] font-mono rounded border uppercase font-bold ${isDarkMode ? "bg-indigo-950/80 text-indigo-400 border-indigo-800/40" : "bg-indigo-50 text-indigo-600 border-indigo-200"}`}>
                 Schwartz Values Questionnaire (SVQ)
@@ -3004,14 +2996,12 @@ export default function SJTDashboard({
                 {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
               <span className={`text-[10px] font-mono uppercase ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-                Mercer cultural profile // Verified
+                Workplace Culture Report
               </span>
             </div>
           </div>
 
-          {/* Banner */}
-          <div className={`p-6 md:p-8 rounded-xl border flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/5 rounded-full blur-3xl -z-0"></div>
+          <div className={`p-6 md:p-8 rounded-lg border flex flex-col md:flex-row items-center justify-between gap-6 transition-colors duration-150 ${isDarkMode ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200"}`}>
             <div className="space-y-3 z-10 text-center md:text-left flex-1">
               <span className={`px-2.5 py-1 text-[10px] font-mono rounded border uppercase font-bold ${isDarkMode ? "bg-indigo-950/80 text-indigo-400 border-indigo-800/40" : "bg-indigo-50 text-indigo-600 border-indigo-200"}`}>
                 Workplace Culture (Mercer)
@@ -3265,7 +3255,7 @@ export default function SJTDashboard({
               }`}>
                 Ability Score Report
               </span>
-              <h1 className="text-2xl font-black tracking-tight font-sans">MSCEIT (EQ Ability) Report</h1>
+              <h1 className="text-xl font-semibold tracking-tight font-sans">MSCEIT (EQ Ability) Report</h1>
             </div>
             <p className={`text-xs leading-relaxed max-w-2xl ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
               This report measures your cognitive-emotional reasoning and workplace tension management strategies by comparing your situational ratings directly against consensus expert key values.
@@ -3311,7 +3301,7 @@ export default function SJTDashboard({
                   </defs>
                 </svg>
                 <div className="flex flex-col items-center">
-                  <span className="text-3xl font-black tracking-tighter">{overallSimilarity}%</span>
+                  <span className="text-2xl font-mono font-semibold tabular-nums">{overallSimilarity}%</span>
                   <span className={`text-[9px] font-mono uppercase ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
                     Match Index
                   </span>
@@ -3368,7 +3358,7 @@ export default function SJTDashboard({
                   </span>
                 </div>
 
-                <div className={`p-4 rounded-xl font-serif text-sm leading-relaxed border-l-4 ${
+                <div className={`p-4 rounded-lg text-sm leading-relaxed border ${
                   isDarkMode ? "bg-slate-950/60 border-indigo-500 text-slate-300" : "bg-indigo-50/20 border-indigo-600 text-slate-800"
                 }`}>
                   "{sc.vignetteText}"
@@ -3547,214 +3537,185 @@ export default function SJTDashboard({
               <RotateCcw className="w-4 h-4" />
               <span>Back to Assessment Catalog</span>
             </button>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3">
               <button
                 onClick={toggleTheme}
-                className={`p-1.5 rounded transition-colors ${isDarkMode ? "bg-slate-900 hover:bg-slate-800 text-yellow-400" : "bg-white hover:bg-slate-200 text-slate-600 border border-slate-200 shadow-sm"}`}
-                title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                className={`p-2 rounded border transition-colors cursor-pointer ${isDarkMode ? "border-slate-800 hover:bg-slate-900 text-slate-300" : "bg-white hover:bg-slate-100 text-slate-700 border-slate-200"}`}
+                title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
               >
                 {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
-              <span className={`text-[10px] font-mono uppercase ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-                Assessor Report // Verified
+              <span className={`text-xs font-mono tabular-nums ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                Assessment Report
               </span>
             </div>
           </div>
 
-          {/* Core Score Banner */}
-          <div className={`p-6 md:p-8 rounded-xl border flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/5 rounded-full blur-3xl -z-0"></div>
-            <div className="space-y-3 z-10 text-center md:text-left">
-              <span className={`px-2.5 py-1 text-[10px] font-mono rounded border uppercase font-bold ${isDarkMode ? "bg-indigo-950/80 text-indigo-400 border-indigo-800/40" : "bg-indigo-50 text-indigo-600 border-indigo-200"}`}>
-                Verification Scorecard
-              </span>
-              <h2 className={`text-xl md:text-2xl font-bold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-850"}`}>
+          {/* Summary Header */}
+          <div className={`p-6 rounded-lg border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-colors duration-150 ${isDarkMode ? "bg-slate-900/60 border-slate-800" : "bg-white border-slate-200"}`}>
+            <div className="space-y-2 text-left">
+              <h2 className={`text-xl font-semibold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
                 {currentReviewResult.testTitle}
               </h2>
-              <p className={`text-xs leading-relaxed max-w-lg ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
-                Your tactical responses have been processed through our business behavioral rubric. This profile maps your decision effectiveness and core leadership traits.
+              <p className={`text-sm leading-relaxed max-w-xl ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                Scored deterministically against the module rubric.
               </p>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2 font-mono text-xs text-slate-400">
-                <div className={`flex items-center space-x-1.5 px-2.5 py-1 rounded border transition-colors ${isDarkMode ? "bg-slate-950 border-slate-800" : "bg-slate-50 border-slate-200"}`}>
-                  <Clock3 className="w-3.5 h-3.5 text-indigo-500" />
-                  <span className={isDarkMode ? "text-slate-400" : "text-slate-600"}>Avg Speed: <strong className={isDarkMode ? "text-slate-200" : "text-slate-800"}>{avgResponseTimeSec}s</strong></span>
-                </div>
-                <div className={`flex items-center space-x-1.5 px-2.5 py-1 rounded border transition-colors ${isDarkMode ? "bg-slate-950 border-slate-800" : "bg-slate-50 border-slate-200"}`}>
-                  <AwardIcon className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className={isDarkMode ? "text-slate-400" : "text-slate-600"}>Alignment Profile: <strong className={isDarkMode ? "text-slate-200" : "text-slate-800"}>{percentage}%</strong></span>
-                </div>
+              <div className={`flex flex-wrap items-center gap-3 pt-1 font-mono text-xs tabular-nums ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                <span>Mean response time: <strong className={isDarkMode ? "text-slate-200" : "text-slate-900"}>{avgResponseTimeSec}s</strong></span>
+                <span aria-hidden="true">·</span>
+                <span>Score: <strong className={isDarkMode ? "text-slate-200" : "text-slate-900"}>{currentReviewResult.totalScore} / {currentReviewResult.maxScore}</strong></span>
               </div>
             </div>
 
-            {/* Radial Percentage Visualizer */}
-            <div className={`flex flex-col items-center justify-center space-y-1.5 shrink-0 z-10 p-6 rounded-lg border transition-colors duration-200 ${isDarkMode ? "bg-slate-950 border-slate-800/80" : "bg-slate-50 border-slate-200"}`}>
-              <div className="relative flex items-center justify-center w-28 h-28">
-                {/* SVG circular track */}
+            <div className="flex items-center gap-4 shrink-0">
+              <div className="relative flex items-center justify-center w-24 h-24">
                 <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                  <circle 
-                    cx="50" cy="50" r="40" 
-                    className={isDarkMode ? "stroke-slate-800" : "stroke-slate-200"} 
-                    strokeWidth="8" 
-                    fill="transparent" 
+                  <circle
+                    cx="50" cy="50" r="40"
+                    className={isDarkMode ? "stroke-slate-800" : "stroke-slate-200"}
+                    strokeWidth="6"
+                    fill="transparent"
                   />
-                  <circle 
-                    cx="50" cy="50" r="40" 
+                  <circle
+                    cx="50" cy="50" r="40"
                     className={`${
-                      percentage >= 80 
-                        ? 'stroke-emerald-500' 
-                        : percentage >= 60 
-                          ? 'stroke-indigo-500' 
-                          : 'stroke-amber-500'
-                    } transition-all duration-1000 ease-out`} 
-                    strokeWidth="8" 
-                    fill="transparent" 
+                      percentage >= 80
+                        ? "stroke-emerald-500"
+                        : percentage >= 60
+                          ? "stroke-blue-500"
+                          : "stroke-amber-500"
+                    } transition-all duration-300`}
+                    strokeWidth="6"
+                    fill="transparent"
                     strokeDasharray="251.2"
                     strokeDashoffset={251.2 - (251.2 * percentage) / 100}
-                    strokeLinecap="round"
+                    strokeLinecap="butt"
                   />
                 </svg>
                 <div className="absolute text-center">
-                  <span className={`text-2xl font-bold ${isDarkMode ? "text-slate-100" : "text-slate-850"}`}>{percentage}%</span>
-                  <span className={`block text-[9px] font-mono ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>EFFECTIVE</span>
+                  <span className={`text-xl font-mono font-semibold tabular-nums ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>{percentage}%</span>
                 </div>
               </div>
-              <span className={`text-xs font-bold font-mono pt-1 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
-                {currentReviewResult.totalScore} / {currentReviewResult.maxScore} PTS
-              </span>
             </div>
           </div>
 
-          {/* Trait Profile & Feedback Analysis Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            
-            {/* Personality Summary */}
-            <div className={`col-span-1 md:col-span-7 p-5 rounded-lg border space-y-3 flex flex-col justify-between transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-              <div>
-                <h3 className={`text-xs font-mono font-bold uppercase tracking-wider mb-2 ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-                  Aesthetic Behavioral Evaluation
+          {/* Summary & Trait Breakdown */}
+          <div className={`grid grid-cols-1 md:grid-cols-12 border rounded-lg overflow-hidden divide-y md:divide-y-0 md:divide-x ${isDarkMode ? "border-slate-800 divide-slate-800 bg-slate-900/40" : "border-slate-200 divide-slate-200 bg-white"}`}>
+            <div className="col-span-1 md:col-span-7 p-6 space-y-2 flex flex-col justify-between">
+              <div className="space-y-2">
+                <h3 className={`text-xs font-medium ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                  Evaluation Summary
                 </h3>
-                <h4 className="text-base font-bold text-indigo-500">
+                <h4 className={`text-base font-semibold ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
                   {feedbackSummary.title}
                 </h4>
-                <p className={`text-xs leading-relaxed pt-2 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
+                <p className={`text-sm leading-relaxed ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                   {feedbackSummary.desc}
                 </p>
               </div>
-              <div className={`p-3 rounded border text-[11px] leading-relaxed transition-colors ${isDarkMode ? "bg-slate-950 border-slate-800/80 text-slate-400" : "bg-slate-50 border-slate-150 text-slate-650"}`}>
-                <strong>Assessor Insight:</strong> A high score indicates you manage operational friction with balanced, systemic thinking rather than resorting to knee-jerk solutions or avoiding the problem.
-              </div>
+              <p className={`text-xs leading-relaxed pt-4 mt-4 border-t ${isDarkMode ? "border-slate-800 text-slate-400" : "border-slate-100 text-slate-500"}`}>
+                Higher scores reflect balanced risk management, policy adherence, and clear decision ownership.
+              </p>
             </div>
 
-            {/* Trait breakdown (Progress indicators) */}
-            <div className={`col-span-1 md:col-span-5 p-5 rounded-lg border space-y-4 transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-              <h3 className={`text-xs font-mono font-bold uppercase tracking-wider ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-                Tactical Core Competencies
+            <div className="col-span-1 md:col-span-5 p-6 space-y-4">
+              <h3 className={`text-xs font-medium ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                Trait Breakdown
               </h3>
-              <div className="space-y-3 pt-1">
+              <div className="space-y-3">
                 {specificTraitAnalysis.map(trait => (
-                  <div key={trait.name} className="space-y-1">
-                    <div className="flex justify-between text-xs font-mono">
-                      <span className={`text-[11px] font-medium ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>{trait.name}</span>
-                      <span className="text-indigo-500 font-bold">{trait.percentage}%</span>
+                  <div key={trait.name} className="space-y-1.5">
+                    <div className="flex justify-between text-xs">
+                      <span className={isDarkMode ? "text-slate-300" : "text-slate-700"}>{trait.name}</span>
+                      <span className={`font-mono tabular-nums ${isDarkMode ? "text-slate-200" : "text-slate-900"}`}>{trait.percentage}%</span>
                     </div>
-                    <div className={`w-full rounded-full h-1.5 overflow-hidden ${isDarkMode ? "bg-slate-950" : "bg-slate-100"}`}>
-                      <div 
-                        className={`h-full rounded-full transition-all duration-500 ${
-                          trait.percentage >= 80 
-                            ? 'bg-emerald-500' 
-                            : trait.percentage >= 50 
-                              ? 'bg-indigo-500' 
-                              : 'bg-amber-500'
+                    <div className={`w-full h-1.5 overflow-hidden ${isDarkMode ? "bg-slate-800" : "bg-slate-100"}`}>
+                      <div
+                        className={`h-full transition-all duration-300 ${
+                          trait.percentage >= 80
+                            ? "bg-emerald-500"
+                            : trait.percentage >= 50
+                              ? "bg-blue-500"
+                              : "bg-amber-500"
                         }`}
                         style={{ width: `${trait.percentage}%` }}
-                      ></div>
+                      />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-
           </div>
 
-          {/* Detailed Question Review List */}
+          {/* Itemized Response Log */}
           <div className="space-y-4">
-            <h3 className={`text-xs font-mono font-bold uppercase tracking-wider flex items-center space-x-2 ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-              <BarChart2 className="w-4 h-4 text-indigo-500" />
-              <span>Step-by-Step Tactical Logs</span>
+            <h3 className={`text-sm font-medium ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
+              Itemized Response Log
             </h3>
 
-            {/* Recover specific scenario info for listing */}
-            {currentReviewResult.responses.map((resp, idx) => {
-              // Find the scenario from our test catalog
-              const matchedTest = tests.find(t => t.id === currentReviewResult.testId);
-              const matchedScenario = matchedTest?.scenarios.find(s => s.id === resp.scenarioId);
-              const selectedOption = matchedScenario?.options.find(o => o.id === resp.optionId);
+            <div className={`divide-y border rounded-lg overflow-hidden ${isDarkMode ? "divide-slate-800 border-slate-800 bg-slate-900/40" : "divide-slate-200 border-slate-200 bg-white"}`}>
+              {currentReviewResult.responses.map((resp, idx) => {
+                const matchedTest = tests.find(t => t.id === currentReviewResult.testId);
+                const matchedScenario = matchedTest?.scenarios.find(s => s.id === resp.scenarioId);
+                const selectedOption = matchedScenario?.options.find(o => o.id === resp.optionId);
 
-              if (!matchedScenario || !selectedOption) return null;
+                if (!matchedScenario || !selectedOption) return null;
 
-              return (
-                <div key={resp.scenarioId} className={`p-5 rounded-lg border space-y-3.5 transition-colors duration-200 ${isDarkMode ? "bg-slate-900/80 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-                  <div className={`flex items-center justify-between border-b pb-2.5 flex-wrap gap-2 ${isDarkMode ? "border-slate-800/80" : "border-slate-100"}`}>
-                    <div className="flex items-center space-x-2">
-                      <span className={`font-mono text-xs border px-2 py-0.5 rounded font-bold ${isDarkMode ? "bg-slate-950 text-slate-400 border-slate-800" : "bg-slate-50 text-slate-500 border-slate-200"}`}>
-                        {idx + 1}
-                      </span>
-                      <h4 className={`text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-800"}`}>
+                return (
+                  <div key={resp.scenarioId} className="p-5 space-y-3">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <h4 className={`text-sm font-semibold ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+                        <span className={`font-mono text-xs mr-2 tabular-nums ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>{String(idx + 1).padStart(2, "0")}</span>
                         {matchedScenario.title}
                       </h4>
-                    </div>
-                    <div className="flex items-center space-x-3 text-xs">
-                      <span className={`text-[11px] font-mono ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-                        Speed: {Math.round(resp.timestamp / 1000)}s
-                      </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                        selectedOption.score >= 8 
-                          ? isDarkMode
-                            ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-800/40' 
-                            : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : selectedOption.score >= 5 
-                            ? isDarkMode
-                              ? 'bg-amber-950/40 text-amber-400 border border-amber-800/40' 
-                              : 'bg-amber-50 text-amber-700 border border-amber-200'
-                            : isDarkMode
-                              ? 'bg-rose-950/40 text-rose-400 border border-rose-800/40'
-                              : 'bg-rose-50 text-rose-700 border border-rose-200'
-                      }`}>
-                        Score: {selectedOption.score}/10
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className={`text-xs leading-relaxed p-3 rounded border whitespace-pre-line font-sans ${isDarkMode ? "text-slate-400 bg-slate-950/40 border-slate-900/80" : "text-slate-600 bg-slate-50 border-slate-100"}`}>
-                    <strong>Prompt:</strong> {matchedScenario.messageText}
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className={`p-3 rounded border text-xs ${isDarkMode ? "bg-slate-950 border-slate-850/80" : "bg-slate-50 border-slate-150"}`}>
-                      <span className={`block text-[10px] font-mono uppercase mb-1 font-bold ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>Your Action Choice:</span>
-                      <p className={`leading-relaxed font-sans ${isDarkMode ? "text-slate-200" : "text-slate-800"}`}>{selectedOption.text}</p>
+                      <div className={`flex items-center gap-3 text-xs font-mono tabular-nums ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                        <span>{Math.round(resp.timestamp / 1000)}s</span>
+                        <span aria-hidden="true">·</span>
+                        <span className={
+                          selectedOption.score >= 8
+                            ? isDarkMode ? "text-emerald-400 font-medium" : "text-emerald-700 font-medium"
+                            : selectedOption.score >= 5
+                              ? isDarkMode ? "text-amber-400 font-medium" : "text-amber-700 font-medium"
+                              : isDarkMode ? "text-rose-400 font-medium" : "text-rose-700 font-medium"
+                        }>
+                          {selectedOption.score} / 10
+                        </span>
+                      </div>
                     </div>
 
-                    <div className={`p-3.5 rounded border text-xs leading-relaxed font-sans ${isDarkMode ? "bg-indigo-950/10 border-indigo-900/20 text-indigo-200/90" : "bg-indigo-50 border-indigo-100/70 text-indigo-950"}`}>
-                      <span className={`block text-[10px] font-mono uppercase mb-1 font-bold ${isDarkMode ? "text-indigo-400" : "text-indigo-650"}`}>Assessor Coaching Evaluation:</span>
-                      {selectedOption.feedback}
+                    <p className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                      {matchedScenario.messageText}
+                    </p>
+
+                    <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t text-xs leading-relaxed ${isDarkMode ? "border-slate-800/80" : "border-slate-100"}`}>
+                      <div>
+                        <span className={`block font-medium mb-1 ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Selected response</span>
+                        <p className={isDarkMode ? "text-slate-200" : "text-slate-800"}>{selectedOption.text}</p>
+                      </div>
+                      <div>
+                        <span className={`block font-medium mb-1 ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Rationale</span>
+                        <p className={isDarkMode ? "text-slate-300" : "text-slate-700"}>{selectedOption.feedback}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
-          {/* Bottom Call to Action */}
-          <div className="pt-4 flex justify-center">
+          <div className="pt-2">
             <button
               onClick={() => {
                 setSelectedHistoryResult(null);
                 onClearActiveResult();
               }}
-              className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold rounded-lg transition-colors shadow-lg shadow-indigo-950/40 active:scale-95"
+              className={`px-4 py-2 text-xs font-medium rounded border transition-colors cursor-pointer ${
+                isDarkMode
+                  ? "bg-slate-900 border-slate-700 text-slate-100 hover:bg-slate-800"
+                  : "bg-slate-900 border-slate-900 text-white hover:bg-slate-800"
+              }`}
             >
-              CLOSE REPORT & START ANOTHER TEST
+              Return to catalog
             </button>
           </div>
 
@@ -3763,382 +3724,317 @@ export default function SJTDashboard({
     );
   }
 
-  return (
-    <div id="dashboard-catalog" className={`min-h-screen transition-colors duration-200 ${isDarkMode ? "bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"} p-4 md:p-8 font-sans overflow-y-auto`}>
-      <div className="max-w-5xl mx-auto space-y-8">
-        
-        {/* Top Header Row */}
-        <header className={`flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-6 transition-colors duration-200 ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}>
-          <div className="space-y-1.5 text-left">
-            <div className="flex items-center space-x-2">
-              <div className="bg-indigo-650 p-1.5 rounded">
-                <Cpu className="w-5 h-5 text-white" />
-              </div>
-              <h1 className={`text-lg md:text-xl font-black tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
-                SJT ASSESSMENT HUB
-              </h1>
-            </div>
-            <p className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
-              Practise enterprise Situational Judgement Tests modeled after real-world messaging stream alignments.
-            </p>
-          </div>
+  const getModuleGroup = (testId: string): string => {
+    if (testId === "sjt-attitudes-behave") return "Judgment";
+    if (testId === "bva-attitudes-behave" || testId === "svq-attitudes-behave" || testId === "mercer-attitudes-behave") return "Values";
+    if (testId === "eq-attitudes-behave" || testId === "msceit-attitudes-behave" || testId === "pec-attitudes-behave") return "EQ";
+    if (testId === "ppa-attitudes-behave" || testId === "pxt-attitudes-behave") return "Behaviour";
+    return "Integrity & Safety";
+  };
 
-          <div className="flex items-center space-x-4">
+  const getModuleMeta = (test: SJTTest): string => {
+    if (test.id === "bva-attitudes-behave") return "100 values";
+    if (test.id === "svq-attitudes-behave") return "57 items";
+    if (test.id === "mercer-attitudes-behave") return "10 pairs";
+    if (test.id === "eq-attitudes-behave") return "15 items";
+    if (test.id === "msceit-attitudes-behave") return "4 vignettes";
+    if (test.id === "pec-attitudes-behave") return "8 items";
+    if (test.id === "ppa-attitudes-behave") return "24 quartets";
+    if (test.id === "pxt-attitudes-behave") return "12 items";
+    if (test.id === "sacs-cwb-attitudes-behave") return "12 items";
+    if (test.id === "reid-report-attitudes-behave") return "12 timed items";
+    if (test.id === "giunti-safety-test") return "4-quadrant task";
+    return `${test.scenarios.length} scenarios`;
+  };
+
+  const filterGroups = ["All", "Judgment", "Values", "EQ", "Behaviour", "Integrity & Safety"];
+  const filteredTests = activeFilter === "All"
+    ? tests
+    : tests.filter(t => getModuleGroup(t.id) === activeFilter);
+
+  const trackedModules = [
+    { id: "sjt-attitudes-behave", label: "SJT" },
+    { id: "bva-attitudes-behave", label: "Barrett Values" },
+    { id: "svq-attitudes-behave", label: "Schwartz Values" },
+    { id: "mercer-attitudes-behave", label: "Mercer Culture" },
+    { id: "eq-attitudes-behave", label: "EQ-i 2.0" },
+    { id: "msceit-attitudes-behave", label: "MSCEIT" },
+    { id: "pec-attitudes-behave", label: "PEC" },
+    { id: "ppa-attitudes-behave", label: "Thomas PPA" }
+  ];
+
+  return (
+    <div id="dashboard-catalog" className={`min-h-screen transition-colors duration-150 ${isDarkMode ? "bg-[#0B0F17] text-slate-100" : "bg-slate-50 text-slate-900"} font-sans`}>
+      <header className={`border-b transition-colors duration-150 ${isDarkMode ? "border-slate-800/90 bg-[#0B0F17]" : "border-slate-200 bg-white"}`}>
+        <div className="max-w-6xl mx-auto px-4 md:px-8 h-14 flex items-center justify-between gap-8">
+          <span className={`text-sm md:text-base font-semibold tracking-tight whitespace-nowrap shrink-0 ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+            Advanced Behaviour Assessments
+          </span>
+
+          <div className="flex items-center gap-4 shrink-0">
+            <div className={`hidden sm:flex items-center gap-2 text-xs font-mono tabular-nums whitespace-nowrap ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+              <span>{totalTestsTaken} / {tests.length} completed</span>
+              {standardTests.length > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{averagePercentage}% mean</span>
+                </>
+              )}
+            </div>
             <button
               onClick={toggleTheme}
-              className={`p-2 rounded transition-colors cursor-pointer ${isDarkMode ? "bg-slate-900 hover:bg-slate-800 text-yellow-400" : "bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 shadow-sm"}`}
-              title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className={`p-2 rounded border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isDarkMode ? "border-slate-800 hover:bg-slate-900 text-slate-300" : "border-slate-200 hover:bg-slate-100 text-slate-700 bg-white"}`}
+              title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <div className={`flex items-center space-x-4 p-2 rounded-lg border transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-              <div className={`px-3 border-r text-center ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}>
-                <span className={`block text-[10px] font-mono uppercase ${isDarkMode ? "text-slate-500" : "text-slate-405"}`}>Assessments</span>
-                <span className="text-base font-bold text-indigo-500">{totalTestsTaken} Completed</span>
-              </div>
-              <div className="px-3 text-center">
-                <span className={`block text-[10px] font-mono uppercase ${isDarkMode ? "text-slate-500" : "text-slate-405"}`}>Avg Score</span>
-                <span className="text-base font-bold text-emerald-500">{averagePercentage}%</span>
-              </div>
-            </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Global Dashboard stats & History panel */}
+      <main className="max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-10">
+        {/* Completed Summary */}
         {totalTestsTaken > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">
-            
-            {/* Left Column: Comprehensive User Profile Evaluation */}
-            <div className={`lg:col-span-12 p-6 rounded-xl border space-y-6 transition-colors duration-200 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200 shadow-sm"}`}>
-              <div className="flex items-center justify-between">
-                <h3 className={`text-xs font-mono font-bold uppercase tracking-wider flex items-center space-x-1.5 ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-                  <Sparkles className="w-4 h-4 text-indigo-500 animate-pulse" />
-                  <span>Comprehensive Talent & Values Portrait</span>
-                </h3>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${
-                  compProfile.completedCount === 4 
-                    ? "bg-emerald-950/20 text-emerald-400 border border-emerald-900/30" 
-                    : "bg-indigo-950/20 text-indigo-400 border border-indigo-900/30"
-                }`}>
-                  {compProfile.completedCount} / 4 Modules Completed
-                </span>
-              </div>
-
-              {/* Dynamic Portrait Narrative */}
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <span className={`text-[10px] font-mono uppercase tracking-wider ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>Synthesized Archetype</span>
-                  <h4 className="text-xl md:text-2xl font-extrabold text-indigo-500 tracking-tight">
-                    {compProfile.title}
-                  </h4>
-                  <p className={`text-xs font-medium font-mono ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
-                    {compProfile.sub}
-                  </p>
+          <section className={`border rounded-lg overflow-hidden ${isDarkMode ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-white"}`}>
+            <div className={`p-5 md:p-6 flex flex-col md:flex-row md:items-start justify-between gap-4 border-b ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}>
+              <div className="space-y-1.5 max-w-2xl">
+                <div className={`text-xs font-mono tabular-nums ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                  Profile Summary · {compProfile.completedCount} / {trackedModules.length} core modules
                 </div>
-                <p className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                <h2 className={`text-lg font-semibold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+                  {compProfile.title}
+                </h2>
+                <p className={`text-sm leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
                   {compProfile.description}
                 </p>
               </div>
-
-              {/* Profile Completion Tracking Track */}
-              <div className="space-y-2 pt-2 border-t border-slate-850">
-                <span className={`text-[10px] font-mono uppercase tracking-wider block ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>Assessment Footprint</span>
-                <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center">
-                  {[
-                    { id: "sjt-attitudes-behave", label: "SJT Judgment" },
-                    { id: "bva-attitudes-behave", label: "Barrett Values" },
-                    { id: "svq-attitudes-behave", label: "Schwartz Basic" },
-                    { id: "mercer-attitudes-behave", label: "Mercer Culture" },
-                    { id: "eq-attitudes-behave", label: "EQ-i 2.0 Behave" },
-                    { id: "msceit-attitudes-behave", label: "MSCEIT EQ Ability" }
-                  ].map(m => {
-                    const isDone = history.some(h => h.testId === m.id);
-                    return (
-                      <div 
-                        key={m.id} 
-                        onClick={() => {
-                          if (isDone) {
-                            const result = history.find(h => h.testId === m.id);
-                            if (result) setSelectedHistoryResult(result);
-                          }
-                        }}
-                        className={`p-2 rounded border font-mono text-[10px] transition-all ${
-                          isDone 
-                            ? isDarkMode 
-                              ? "bg-emerald-950/20 border-emerald-900/40 text-emerald-400 font-bold cursor-pointer hover:scale-[1.02] hover:bg-emerald-900/20" 
-                              : "bg-emerald-50 border-emerald-200 text-emerald-700 font-bold cursor-pointer hover:scale-[1.02] hover:bg-emerald-100 shadow-sm"
-                            : isDarkMode ? "bg-slate-950 border-slate-850 text-slate-500" : "bg-slate-50 border-slate-150 text-slate-400"
-                        }`}
-                      >
-                        <div className="truncate">{m.label}</div>
-                        <div className="mt-0.5 text-[8px] uppercase tracking-wider">{isDone ? "✓ Review Report" : "Pending"}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Specific Dimension breakdown cards (if completed) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-3">
-                {/* SJT Metric */}
-                {compProfile.sjtItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="flex justify-between items-center text-xs font-mono mb-2">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Tactical Judgment</span>
-                      <span className="text-emerald-500 font-bold">{compProfile.sjtScorePct}% Fit</span>
-                    </div>
-                    <div className="space-y-1">
-                      <span className={`block text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-855"}`}>{compProfile.sjtTrait}</span>
-                      <div className={`w-full rounded-full h-1 overflow-hidden ${isDarkMode ? "bg-slate-900" : "bg-slate-200"}`}>
-                        <div className="bg-emerald-500 h-full rounded-full" style={{ width: `${compProfile.sjtScorePct}%` }}></div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Barrett values Metric */}
-                {compProfile.bvaItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="text-xs font-mono mb-2">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Core Values Category</span>
-                    </div>
-                    <div className="space-y-1">
-                      <span className={`block text-xs font-bold text-indigo-500`}>{compProfile.bvaCategory} Dimension</span>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {compProfile.coreValWords.map(word => (
-                          <span 
-                            key={word} 
-                            className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${isDarkMode ? "bg-slate-900 border-slate-800 text-slate-300" : "bg-white border-slate-200 text-slate-655"}`}
-                          >
-                            {word}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Schwartz values Metric */}
-                {compProfile.svqItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="text-xs font-mono mb-1">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Motivational Driver</span>
-                    </div>
-                    <div className="space-y-0.5">
-                      <span className={`block text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-855"}`}>{compProfile.svqHighestDimLabel}</span>
-                      <span className={`block text-[10px] leading-snug ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>You {compProfile.svqHighestDimDesc}.</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Mercer culture style Metric */}
-                {compProfile.mercerItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="text-xs font-mono mb-1">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Workplace Culture style</span>
-                    </div>
-                    <div className="space-y-0.5">
-                      <span className={`block text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-855"}`}>{compProfile.mercerStyle}</span>
-                      <span className={`block text-[10px] leading-snug ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Thrives best with {compProfile.mercerStyleDesc}.</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* EQ-i 2.0 Metric */}
-                {compProfile.eqItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="text-xs font-mono mb-1">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>EQ Competency Anchor</span>
-                    </div>
-                    <div className="space-y-0.5">
-                      <span className={`block text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-855"}`}>{compProfile.eqHighestDimLabel}</span>
-                      <span className={`block text-[10px] leading-snug ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Leads with {compProfile.eqHighestDimDesc}.</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* MSCEIT EQ Ability Metric */}
-                {compProfile.msceitItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="text-xs font-mono mb-1">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>EQ Consensus Alignment</span>
-                    </div>
-                    <div className="space-y-0.5">
-                      <span className={`block text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-855"}`}>{compProfile.msceitItem.totalScore}% Expert Match</span>
-                      <span className={`block text-[10px] leading-snug ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-                        {compProfile.msceitItem.totalScore >= 85 ? "Masterful situational emotional intelligence." : compProfile.msceitItem.totalScore >= 65 ? "Proficient at managing team dynamics." : "Actively developing emotional reasoning."}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* PEC Profile of Emotion Metric */}
-                {compProfile.pecItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="text-xs font-mono mb-1">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>PEC Emotion Anchor</span>
-                    </div>
-                    <div className="space-y-0.5">
-                      <span className={`block text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-855"}`}>{compProfile.pecHighestDimLabel}</span>
-                      <span className={`block text-[10px] leading-snug ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Excels with {compProfile.pecHighestDimDesc}.</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* PPA Behavioral Profile Metric */}
-                {compProfile.ppaItem && (
-                  <div className={`p-3 rounded-lg border transition-colors ${isDarkMode ? "bg-slate-950/40 border-slate-850" : "bg-slate-50/50 border-slate-150"}`}>
-                    <div className="text-xs font-mono mb-1">
-                      <span className={`text-[10px] uppercase font-bold ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>PPA Behavioral Style</span>
-                    </div>
-                    <div className="space-y-0.5">
-                      <span className={`block text-xs font-bold ${isDarkMode ? "text-slate-200" : "text-slate-855"}`}>{compProfile.ppaHighestDimLabel}</span>
-                      <span className={`block text-[10px] leading-snug ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Excels with {compProfile.ppaHighestDimDesc}.</span>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <button
+                onClick={handleClearHistory}
+                className={`text-xs font-medium px-3 py-1.5 rounded border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isDarkMode
+                    ? "border-slate-700 text-slate-300 hover:bg-slate-800"
+                    : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                Clear history
+              </button>
             </div>
 
-          </div>
+            <div className={`grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-x divide-y lg:divide-y-0 border-b ${isDarkMode ? "divide-slate-800 border-slate-800" : "divide-slate-200 border-slate-200"}`}>
+              {trackedModules.map(m => {
+                const result = history.find(h => h.testId === m.id);
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    disabled={!result}
+                    onClick={() => result && setSelectedHistoryResult(result)}
+                    className={`p-3 text-left transition-colors ${
+                      result
+                        ? isDarkMode
+                          ? "hover:bg-slate-800/70 cursor-pointer text-slate-100"
+                          : "hover:bg-slate-50 cursor-pointer text-slate-900"
+                        : isDarkMode
+                          ? "text-slate-500 cursor-default"
+                          : "text-slate-400 cursor-default"
+                    }`}
+                  >
+                    <div className="text-xs font-medium truncate">{m.label}</div>
+                    <div className={`text-[11px] font-mono mt-0.5 tabular-nums ${result ? "text-blue-600 dark:text-blue-400" : ""}`}>
+                      {result ? "View" : "Pending"}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x ${isDarkMode ? "divide-slate-800" : "divide-slate-200"}`}>
+              {compProfile.sjtItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Situational judgment</div>
+                  <div className={`text-sm font-semibold tabular-nums ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+                    {compProfile.sjtScorePct}% · {compProfile.sjtTrait}
+                  </div>
+                </div>
+              )}
+              {compProfile.bvaItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Core values ({compProfile.bvaCategory})</div>
+                  <div className={`text-xs leading-relaxed ${isDarkMode ? "text-slate-200" : "text-slate-800"}`}>
+                    {compProfile.coreValWords.join(" · ")}
+                  </div>
+                </div>
+              )}
+              {compProfile.svqItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Primary motivator</div>
+                  <div className={`text-sm font-semibold ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>{compProfile.svqHighestDimLabel}</div>
+                </div>
+              )}
+              {compProfile.mercerItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>Culture orientation</div>
+                  <div className={`text-sm font-semibold ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>{compProfile.mercerStyle}</div>
+                </div>
+              )}
+              {compProfile.eqItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>EQ-i primary anchor</div>
+                  <div className={`text-sm font-semibold ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>{compProfile.eqHighestDimLabel}</div>
+                </div>
+              )}
+              {compProfile.msceitItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>MSCEIT consensus</div>
+                  <div className={`text-sm font-semibold tabular-nums ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>{compProfile.msceitItem.totalScore}%</div>
+                </div>
+              )}
+              {compProfile.pecItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>PEC anchor</div>
+                  <div className={`text-sm font-semibold ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>{compProfile.pecHighestDimLabel}</div>
+                </div>
+              )}
+              {compProfile.ppaItem && (
+                <div className="p-4 space-y-1">
+                  <div className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>PPA style</div>
+                  <div className={`text-sm font-semibold ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>{compProfile.ppaHighestDimLabel}</div>
+                </div>
+              )}
+            </div>
+          </section>
         )}
 
-        {/* Test Selection Catalog */}
-        <div className="space-y-4">
-          <h2 className={`text-xs font-mono font-bold uppercase tracking-wider flex items-center space-x-2 ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-            <BookOpen className="w-4 h-4 text-indigo-500" />
-            <span>Available Scenario Modules</span>
-          </h2>
+        {/* Module Catalog */}
+        <section className="space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h1 className={`text-xl font-semibold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+                Assessment Modules
+              </h1>
+              <p className={`text-sm ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                Client-side scoring across situational judgment, values, emotional intelligence, behaviour, integrity, and safety tasks.
+              </p>
+            </div>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-            {tests.map(test => {
-              const isCustomSjt = test.id === "sjt-attitudes-behave";
-              const isDone = history.some(h => h.testId === test.id);
+          <div className="flex items-center gap-1 overflow-x-auto pb-1" role="tablist" aria-label="Filter assessments by domain">
+            {filterGroups.map(group => {
+              const isActive = activeFilter === group;
               return (
-                <div 
-                  key={test.id}
-                  className={`p-6 rounded-xl border flex flex-col justify-between space-y-5 transition-all relative overflow-hidden group ${
-                    isCustomSjt 
+                <button
+                  key={group}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(group)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActive
                       ? isDarkMode
-                        ? "bg-slate-900 border-indigo-900/60 shadow-lg shadow-indigo-950/20 hover:border-indigo-500/80" 
-                        : "bg-white border-indigo-200 shadow-md shadow-indigo-100/40 hover:border-indigo-500/80"
+                        ? "bg-slate-800 text-slate-100"
+                        : "bg-slate-900 text-white"
                       : isDarkMode
-                        ? "bg-slate-900/75 border-slate-850 hover:border-slate-700/80"
-                        : "bg-white border-slate-200 shadow-sm hover:border-slate-300"
+                        ? "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60"
+                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                   }`}
                 >
-                  {isCustomSjt && (
-                    <div className="absolute top-0 right-0 bg-indigo-600 text-[9px] font-mono font-bold uppercase text-white px-3 py-1 rounded-bl-lg tracking-wider">
-                      PRIMARY ASSESSMENT
-                    </div>
-                  )}
-
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-2.5">
-                      <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${
-                        test.difficulty === "Advanced" 
-                          ? isDarkMode ? "bg-rose-950/20 text-rose-400 border-rose-900/40" : "bg-rose-50 text-rose-600 border-rose-200"
-                          : isDarkMode ? "bg-indigo-950/20 text-indigo-400 border-indigo-900/40" : "bg-indigo-50 text-indigo-600 border-indigo-200"
-                      }`}>
-                        {test.difficulty}
-                      </span>
-                      <span className={`text-[10px] font-mono ${isDarkMode ? "text-slate-500" : "text-slate-300"}`}>•</span>
-                      <span className={`text-[10px] font-mono uppercase tracking-wide ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
-                        {test.category}
-                      </span>
-                    </div>
-
-                    <h3 className={`text-base font-bold leading-tight group-hover:text-indigo-600 transition-colors ${isDarkMode ? "text-slate-100" : "text-slate-855"}`}>
-                      {test.title}
-                    </h3>
-
-                    <p className={`text-xs leading-relaxed font-sans ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
-                      {test.description}
-                    </p>
-
-                    <div className={`flex items-center space-x-4 pt-1 text-[11px] font-mono ${isDarkMode ? "text-slate-500" : "text-slate-400"}`}>
-                      <span className="flex items-center space-x-1">
-                        <Clock className={`w-3.5 h-3.5 ${isDarkMode ? "text-slate-600" : "text-slate-400"}`} />
-                        <span>{test.estimatedTime}</span>
-                      </span>
-                      <span>•</span>
-                      <span>
-                        {test.id === "bva-attitudes-behave" ? "100 core values" :
-                         test.id === "svq-attitudes-behave" ? "57 value statements" :
-                         test.id === "mercer-attitudes-behave" ? "10 core workplace polarities" :
-                         test.id === "eq-attitudes-behave" ? "15 emotional intelligence competencies" :
-                         test.id === "msceit-attitudes-behave" ? "4 emotional scenarios with 16 options" :
-                         `${test.scenarios.length} interactive thread scenarios`}
-                      </span>
-                    </div>
-                  </div>
-
-                  {isDone ? (
-                    <div className="grid grid-cols-2 gap-3 pt-1">
-                      <button
-                        onClick={() => {
-                          const result = history.find(h => h.testId === test.id);
-                          if (result) setSelectedHistoryResult(result);
-                        }}
-                        className={`py-2.5 rounded-lg text-[10px] font-mono font-bold tracking-wider uppercase transition-all flex items-center justify-center space-x-1 border cursor-pointer active:scale-[0.98] ${
-                          isDarkMode
-                            ? "bg-indigo-950/40 border-indigo-900/60 text-indigo-400 hover:bg-indigo-900/40"
-                            : "bg-indigo-50 border-indigo-200 text-indigo-750 hover:bg-indigo-100"
-                        }`}
-                      >
-                        <span>Review Report</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          const updated = history.filter(h => h.testId !== test.id);
-                          saveHistory(updated);
-                          if (selectedHistoryResult?.testId === test.id) {
-                            setSelectedHistoryResult(null);
-                          }
-                          onSelectTest(test);
-                        }}
-                        className={`py-2.5 rounded-lg text-[10px] font-mono font-bold tracking-wider uppercase transition-all flex items-center justify-center space-x-1 border cursor-pointer active:scale-[0.98] ${
-                          isDarkMode
-                            ? "bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900 hover:text-slate-200"
-                            : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
-                        }`}
-                      >
-                        <span>Retake</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => onSelectTest(test)}
-                      className={`w-full py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase transition-all flex items-center justify-center space-x-2 border cursor-pointer active:scale-[0.98] ${
-                        isCustomSjt
-                          ? "bg-indigo-600 border-indigo-500 text-white hover:bg-indigo-500 shadow-md shadow-indigo-950/40"
-                          : isDarkMode
-                            ? "bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-900 hover:border-slate-700"
-                            : "bg-slate-50 border-slate-200 text-slate-655 hover:bg-slate-100 hover:border-slate-300 shadow-sm"
-                      }`}
-                    >
-                      <span>BEGIN ASSESSMENT SIMULATION</span>
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                    </button>
-                  )}
-                </div>
+                  {group}
+                </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Informative coaching card */}
-        <div className={`p-4 rounded-lg border flex items-start space-x-3 text-xs leading-relaxed font-sans transition-colors ${isDarkMode ? "bg-indigo-950/10 border-indigo-900/20 text-indigo-300/90" : "bg-indigo-50 border-indigo-100 text-indigo-900"}`}>
-          <AlertCircle className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
-          <div className="space-y-1 text-left">
-            <strong className={isDarkMode ? "text-indigo-200" : "text-indigo-900 font-bold"}>How Situational Judgement Tests Operate:</strong>
-            <p className={isDarkMode ? "text-indigo-300/90" : "text-indigo-900/80"}>
-              In a modern assessment, response options are not strictly binary (i.e. 'correct' vs 'incorrect'). Instead, all options present superficially professional business approaches. Each approach represents different priority weights—ranging from immediate execution, diplomatic negotiation, consensus building, or ethical compliance. You are scored dynamically based on standard corporate governance expectations.
-            </p>
+          <div className={`grid grid-cols-1 md:grid-cols-2 border rounded-lg overflow-hidden ${isDarkMode ? "border-slate-800 bg-slate-900/30" : "border-slate-200 bg-white"}`}>
+            {filteredTests.map((test, idx) => {
+              const isDone = history.some(h => h.testId === test.id);
+              const group = getModuleGroup(test.id);
+              const itemMeta = getModuleMeta(test);
+              const isLastRow = idx >= filteredTests.length - (filteredTests.length % 2 === 0 ? 2 : 1);
+
+              return (
+                <article
+                  key={test.id}
+                  className={`p-5 flex flex-col justify-between gap-4 transition-colors ${
+                    !isLastRow ? (isDarkMode ? "border-b border-slate-800" : "border-b border-slate-200") : ""
+                  } ${
+                    idx % 2 === 0 ? (isDarkMode ? "md:border-r md:border-slate-800" : "md:border-r md:border-slate-200") : ""
+                  } ${
+                    idx === filteredTests.length - 1 ? "" : (isDarkMode ? "border-b md:border-b-0" : "border-b md:border-b-0")
+                  } ${isDarkMode ? "hover:bg-slate-900/70" : "hover:bg-slate-50/70"}`}
+                >
+                  <div className="space-y-2">
+                    <div className={`flex items-center flex-wrap gap-2 text-xs font-mono tabular-nums ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                      <span>{group}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{test.difficulty}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{test.estimatedTime}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{itemMeta}</span>
+                    </div>
+
+                    <h2 className={`text-base font-semibold tracking-tight ${isDarkMode ? "text-slate-100" : "text-slate-900"}`}>
+                      {test.title}
+                    </h2>
+
+                    <p className={`text-sm leading-relaxed ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+                      {test.description}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    {isDone ? (
+                      <>
+                        <button
+                          onClick={() => {
+                            const result = history.find(h => h.testId === test.id);
+                            if (result) setSelectedHistoryResult(result);
+                          }}
+                          className={`px-3.5 py-1.5 text-xs font-medium rounded border transition-colors cursor-pointer ${
+                            isDarkMode
+                              ? "border-blue-500/40 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20"
+                              : "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100"
+                          }`}
+                        >
+                          Review report
+                        </button>
+                        <button
+                          onClick={() => {
+                            handleResetModule(test.id);
+                            onSelectTest(test);
+                          }}
+                          className={`px-3.5 py-1.5 text-xs font-medium rounded border transition-colors cursor-pointer ${
+                            isDarkMode
+                              ? "border-slate-700 text-slate-300 hover:bg-slate-800"
+                              : "border-slate-200 text-slate-700 hover:bg-slate-100"
+                          }`}
+                        >
+                          Retake
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        onClick={() => onSelectTest(test)}
+                        className={`px-4 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
+                          isDarkMode
+                            ? "bg-slate-100 text-slate-900 hover:bg-white"
+                            : "bg-slate-900 text-white hover:bg-slate-800"
+                        }`}
+                      >
+                        Start assessment
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </div>
+        </section>
 
-      </div>
+        <footer className={`pt-6 border-t text-xs leading-relaxed ${isDarkMode ? "border-slate-800/80 text-slate-500" : "border-slate-200 text-slate-500"}`}>
+          All calculations and response histories remain in local browser storage. Scoring is deterministic and uses no external services.
+        </footer>
+      </main>
     </div>
   );
 }

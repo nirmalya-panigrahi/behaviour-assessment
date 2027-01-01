@@ -42,8 +42,7 @@ export default function GiuntiSafetyAssessment({
 
   // Initial logs
   useEffect(() => {
-    logTelemetryEvent("🛡️ Giunti safety reactor initialized on host container.");
-    logTelemetryEvent("🔄 Listening for pixel coords & quadrant touch gestures.");
+    logTelemetryEvent("Session initialized.");
   }, []);
 
   const handleSandboxEvent = (event: {
@@ -70,18 +69,17 @@ export default function GiuntiSafetyAssessment({
 
     setEventLogs(prev => [...prev, newLog]);
 
-    // Format telemetry messages for active monitor
     if (event.eventType === "hit") {
       logTelemetryEvent(
-        `🎯 HIT: Zone Q0${event.quadrant} tapped successfully. Coordinate: [X:${event.x}, Y:${event.y}]. Response latency: ${event.latencyMs}ms.`
+        `HIT Q${event.quadrant} (${event.x}, ${event.y}) ${event.latencyMs}ms`
       );
     } else if (event.eventType === "distractor_hit") {
       logTelemetryEvent(
-        `⚠️ DISTRACTOR ALARM: Collided with protective shield! Incorrect tap in Zone Q0${event.quadrant} at [X:${event.x}, Y:${event.y}]. Selective attention breached.`
+        `DISTRACTOR Q${event.quadrant} (${event.x}, ${event.y})`
       );
     } else {
       logTelemetryEvent(
-        `❌ MISS: Area in Zone Q0${event.quadrant} tapped with no target match. Coordinates: [X:${event.x}, Y:${event.y}]. Accuracy decay detected.`
+        `MISS Q${event.quadrant} (${event.x}, ${event.y})`
       );
     }
   };
@@ -93,7 +91,7 @@ export default function GiuntiSafetyAssessment({
     distractorsTapped: number;
     avgLatency: number;
   }) => {
-    logTelemetryEvent("🏁 Sandbox sequence finished. Compiling latency logs & coordinate reports...");
+    logTelemetryEvent("Sequence complete.");
 
     // Compute Safety Rating
     // Base 100. Penalize misses, distractors, and slow latencies
@@ -210,10 +208,10 @@ export default function GiuntiSafetyAssessment({
       <div className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
         {/* Left Side: Game Stage */}
         <main className="lg:col-span-3 space-y-6 w-full flex flex-col justify-center">
-          <div className="space-y-2 text-left">
-            <h2 className="text-xl font-extrabold tracking-tight">Giunti Interactive Reflex Simulator</h2>
-            <p className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
-              Only touch target circles. Avoid distractor squares. The test automatically finishes once the full sequence of 16 targets completes.
+          <div className="space-y-1.5 text-left">
+            <h2 className="text-lg font-semibold tracking-tight">Selective Attention Task</h2>
+            <p className={`text-sm ${isDarkMode ? "text-slate-400" : "text-slate-600"}`}>
+              Tap circular targets only. Ignore square distractors. The task ends after 16 targets.
             </p>
           </div>
 
@@ -225,33 +223,24 @@ export default function GiuntiSafetyAssessment({
           />
         </main>
 
-        {/* Right Side: Telemetry Terminal Console */}
         {showTelemetryConsole && (
-          <aside className={`lg:col-span-1 w-full rounded-2xl border p-4 transition-all h-[500px] lg:h-[630px] flex flex-col ${
+          <aside className={`lg:col-span-1 w-full rounded-lg border p-4 h-[500px] lg:h-[630px] flex flex-col ${
             isDarkMode
-              ? "bg-slate-900/40 border-slate-850 shadow-xl"
-              : "bg-slate-100/50 border-slate-200 shadow-sm"
+              ? "bg-slate-900/40 border-slate-800"
+              : "bg-white border-slate-200"
           }`}>
-            <div className="flex items-center justify-between pb-3 border-b border-dashed border-slate-800/10 dark:border-slate-100/10">
-              <div className="flex items-center space-x-2">
-                <Crosshair className="w-4 h-4 text-emerald-500 animate-pulse" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider">
-                  Hazard Streams
-                </span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[9px] font-mono text-slate-400">LIVE_GPS</span>
-              </div>
+            <div className={`flex items-center justify-between pb-3 border-b ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}>
+              <span className="text-xs font-medium">
+                Event Log
+              </span>
+              <span className="text-[11px] font-mono tabular-nums text-slate-400">
+                {eventLogs.length} events
+              </span>
             </div>
 
-            <div className="p-3 my-3 rounded-lg border bg-slate-950 text-slate-350 border-slate-900 text-[11px] font-mono space-y-1.5 leading-normal">
-              <p className="font-bold text-white flex items-center space-x-1">
-                <Zap className="w-3 h-3 text-amber-400 shrink-0" />
-                <span>REFLEX INTEGRITY</span>
-              </p>
-              <p className="text-slate-400">
-                Tracking exact pointer touch coords [X,Y] and millisecond latency clock delays.
+            <div className={`p-2.5 my-3 rounded border text-[11px] font-mono leading-normal ${isDarkMode ? "bg-slate-950 border-slate-800 text-slate-400" : "bg-slate-50 border-slate-200 text-slate-600"}`}>
+              <p>
+                Recording pointer coordinates [X, Y] and response latency (ms).
               </p>
             </div>
 

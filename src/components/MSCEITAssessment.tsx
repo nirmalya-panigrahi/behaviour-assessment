@@ -250,13 +250,12 @@ export default function MSCEITAssessment({
                 {currentScenario.title}
               </h2>
 
-              {/* Vignette Text Block */}
-              <div className={`p-4 rounded-xl border-l-4 font-serif leading-relaxed text-sm md:text-base ${
+              <div className={`p-4 rounded-lg leading-relaxed text-sm md:text-base border ${
                 isDarkMode 
-                  ? "bg-slate-950/60 border-indigo-500 text-slate-300" 
-                  : "bg-indigo-50/30 border-indigo-600 text-slate-800"
+                  ? "bg-slate-950/60 border-slate-800 text-slate-300" 
+                  : "bg-slate-50 border-slate-200 text-slate-800"
               }`}>
-                "{currentScenario.vignette}"
+                {currentScenario.vignette}
               </div>
             </div>
 
